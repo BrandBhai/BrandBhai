@@ -78,7 +78,8 @@ nav a{padding:11px 0;font-weight:500}
 .folder{background:var(--card);border-radius:22px;border:1px solid var(--line);padding:12px}
 .tabs{display:flex;justify-content:space-between;font-weight:700;padding:4px 8px 10px}
 .tabs2{background:var(--ink);color:#fff;border-radius:16px 16px 0 0;padding:10px 16px;font-weight:700;width:62%}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:4px solid var(--ink);padding-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stack .tile>b,.grid3 .tile>b{font-size:.68rem!important;padding:4px 8px!important;left:7px!important;bottom:7px!important}
 .grid3 .tile{border-radius:12px;aspect-ratio:1}
 .grid3 .tile .art{inset:8%;width:84%;height:84%}
 
@@ -406,13 +407,11 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
 <section class="split">
  <div>
   <p class="eyebrow">Ek hi pehchaan</p>
-  <h2>Board se Instagram tak, ek look.</h2>
-  <p class="sub">Jab har jagah ek hi rang aur ek hi andaaz ho, to log naam parhe baghair pehchan lete hain.</p>
+  <h2>Bag se Instagram tak, ek hi logo.</h2>
+  <p class="sub">Customer jahan bhi dekhe, usay aap hi yaad aayein. Bag, card, cup aur page, sab par aap ka naam.</p>
   <div class="icons" id="icons1"></div>
  </div>
  <div class="folder">
-  <div class="tabs"><span>Aap ka brand</span><span style="color:var(--mut)">Tayyar</span></div>
-  <div class="tabs2">Sab ek jaisa</div>
   <div class="grid3" id="kit"></div>
  </div>
 </section>
@@ -559,11 +558,11 @@ const TILES=[
  ['salon','Barber, salon','Naya look?',1],['kurta','Boutique','Eid collection'],['grocery','Kiryana store','Aaj ka fresh'],['mobile','Mobile shop','Naye phone'],
  ['gym','Gym','Aaj se shuru'],['pharmacy','Medical store','Khayal rakhein'],['sofa','Furniture','Ghar sajayein',1],['ring','Jewellers','Shaadi season',1],
  ['book','Tuition centre','Admission open'],['cake','Bakery','Abhi bana hai',1],['food','Food vendor','Bhook lagi?',1],['shoes','Shoe shop','Naye size',1],['chai','Restaurant','Aaj ka khaas',1]];
-const LQ={"tote": "UklGRmAAAABXRUJQVlA4IFQAAABQAgCdASoMAA8AA4BaJbACdH8AE51LbRwP3gAA/uuFcecgTcFp+FMAfw6I0xCcMfuZqY0d2xmNIdft35S0pW84DJQ68QQ9DQh17ttP22A688mYIAA=","card": "UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAA8AA4BaJZQC7ACGVCWzyAD8U4o1Z/M2Rpa4jCkibqn4alS4J1PiJiBCbB5x20UauTnoH2SrYMirt2QAAA==","cups": "UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAA8AA4BaJQBOj+ADAb9sIAAA/vd4yX5XRoZ7hQFoNHIJgWUrzcvPF/m+WntTan1LIV5Z0k6/4NMLQUNurwAA","book": "UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoMABAAA4BaJbACdAEPCrSm8AD+7VgrvO+yY9hf8ER66zxoZ+mI80bF2zCPZv/I0kmLGP5Gd/6y4jhNY2N7+BM/YxiMIAAA", "cake": "UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoMABAAA4BaJbACdAEQCQ/+v1AAAP4fQLccUB3wcWl9h0KefEoB5/MvDUv1cVaDeN6e8qnObX3vjVoU8ODWLdTj87w9uj4enhDRfCm8tcfylsh1QHc16BWBzFDZoYx/MuMxIXAA", "chai": "UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoMABIAPu1iqU2ppaOiMAgBMB2JYwCsAB7CxvOqiCEua9UAAP7sV6bFty02ys+jt36js0KTJUTqxsNPYSYDjU427rm7hXmx+NkWP4oshpaIm6erIIVFuBzP7tanzlY4E5OAAA==", "chair": "UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoMABIAPu1iqU2ppaOiMAgBMB2JagCdACHNCB28fJ3ZygAA/t6Oc9erPMxW6q0veUINg+XwKL9ZLsAqRfdNJxLr/c0+c6E+NY8+dqT/tB6Y5WOVAgsgU42bt9gAAA==", "food": "UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoMABAAA4BaJbACdDiMwUWKts4KBtAA/vnIajQ8VDP3PjiV+pPzmli3m6/14GoyeyCx9s+6AVxtisNUIwHCulcd5YlK+O+wCwS1uTVjCibxzXmwzGqlcmm0q+NJW4AA", "grocery": "UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMABAAA4BaJQAAXOyeVM5ySgAA/vTXs7jSXoT8n8ZdtQLvzo1GYVBDwyrYjjKJLv//7Zl2KgFBGzKZGAAAAA==", "gym": "UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoMABAAA4BaJbACdLoAAv4swiiPuAAA/up72NLnAZezO9Hdi8mNd4d9UP+N6zZZpILHCPWkWmlTYNv/xijHF3u5vKxyZf3bFBH7TFJDwhsI0535Mbxz4AAA", "kurta": "UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAA4BaJYgCdAEfUm4LBtTCcAD+7/njS0zZJdXw/GsgG6a/+ByzQTW66MsqNtuM4Jl7rQbmYTmkFrGb94rRnF1r1oSzDQ7Gi3pNg/pmgAAA", "mobile": "UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoMABAAA4BaJbACdAD8v0vU7CgA/owA+nf337O0fzwoskhr+JEAfhFEEHE0H4Hgkb4bPzZmtOm/cxyZxzfVrPhwb6kRr9JiSA2zMGL5DDYgAA==", "pharmacy": "UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMABAAA4BaJbACdLoABDAAAP7u9CehJ9/6FfJ4SpwXb/zbwWb7/Rh/KywL+kofE0x32PxbI9H0VTAAAAA=", "ring": "UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMABAAA4BaJaACdAEOgj226TgAAP74TfVTBj87gmwQr3vm6P73/F2nnQUMm4oeCoKD47rhSMmqxIldHQAAAA==", "salon": "UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMABAAA4BaJYwCdAEO+0kvNHAA/vDrmPdZVQQfhaV34Bj4qKAV2qegb81mlwuLgdDpFzztbQ50AAAA", "shoes": "UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMABAAA4BaJQBOgCFsm8zEYEIAAP72kczBxLZ+iWEBHDWE9uEhD2admk/P+V7hI3tADyOW47Mbb4tpleAAAA==", "shop": "UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoMAAgAA4BaJYwCw7EQXArrKQQAAP7tEDkI3nTZ/WL0+SmN8mZJO+3K5NtV8pDb6Yr8Z3CNYbosAAAA", "sofa": "UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAA4BaJaACdAD0fmm2nr5IAAD+6u1VIHQ8Iicx1AZxPVVx208D5TDNxX3tvnHltEDSA3Mqq0mAWNl6RJozb2NRxV7aGnKBjS0WSfxkAAAA"};
+const LQ={"mphone": "UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoMAAwAA4BaJbACdADp8n2X0AAA/owOQEqqyzpmZYGUqXCsHEiC7h2c9lPZ50CWwDv51uw3+3GdP0l75TECPeSuCGBPmGfI873mRdkSugAAAA==","mpaper": "UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoMAAwAA4BaJbACdLoAAfuZvqNIAAD+7g/36qpopRj2oMQHlqG0NeSOYs79GN4yYvWMt8dEPg/88iCp3JPqgyFEq4WdOlqT1bSfXZNXAAA=","minsta": "UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoMAAwAA4BaJaACdAD7ih1TQIAA/vNjZd415PWf4wkBXwgPJ0yc5jGnhBZ0cAdNXyyHqmwFrld/FQ6vfZ548UdsX9U2j3VTPW5z2uHDUSMrYAAA","tote": "UklGRmAAAABXRUJQVlA4IFQAAABQAgCdASoMAA8AA4BaJbACdH8AE51LbRwP3gAA/uuFcecgTcFp+FMAfw6I0xCcMfuZqY0d2xmNIdft35S0pW84DJQ68QQ9DQh17ttP22A688mYIAA=","card": "UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAA8AA4BaJZQC7ACGVCWzyAD8U4o1Z/M2Rpa4jCkibqn4alS4J1PiJiBCbB5x20UauTnoH2SrYMirt2QAAA==","cups": "UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAA8AA4BaJQBOj+ADAb9sIAAA/vd4yX5XRoZ7hQFoNHIJgWUrzcvPF/m+WntTan1LIV5Z0k6/4NMLQUNurwAA","book": "UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoMABAAA4BaJbACdAEPCrSm8AD+7VgrvO+yY9hf8ER66zxoZ+mI80bF2zCPZv/I0kmLGP5Gd/6y4jhNY2N7+BM/YxiMIAAA", "cake": "UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoMABAAA4BaJbACdAEQCQ/+v1AAAP4fQLccUB3wcWl9h0KefEoB5/MvDUv1cVaDeN6e8qnObX3vjVoU8ODWLdTj87w9uj4enhDRfCm8tcfylsh1QHc16BWBzFDZoYx/MuMxIXAA", "chai": "UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoMABIAPu1iqU2ppaOiMAgBMB2JYwCsAB7CxvOqiCEua9UAAP7sV6bFty02ys+jt36js0KTJUTqxsNPYSYDjU427rm7hXmx+NkWP4oshpaIm6erIIVFuBzP7tanzlY4E5OAAA==", "chair": "UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoMABIAPu1iqU2ppaOiMAgBMB2JagCdACHNCB28fJ3ZygAA/t6Oc9erPMxW6q0veUINg+XwKL9ZLsAqRfdNJxLr/c0+c6E+NY8+dqT/tB6Y5WOVAgsgU42bt9gAAA==", "food": "UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoMABAAA4BaJbACdDiMwUWKts4KBtAA/vnIajQ8VDP3PjiV+pPzmli3m6/14GoyeyCx9s+6AVxtisNUIwHCulcd5YlK+O+wCwS1uTVjCibxzXmwzGqlcmm0q+NJW4AA", "grocery": "UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMABAAA4BaJQAAXOyeVM5ySgAA/vTXs7jSXoT8n8ZdtQLvzo1GYVBDwyrYjjKJLv//7Zl2KgFBGzKZGAAAAA==", "gym": "UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoMABAAA4BaJbACdLoAAv4swiiPuAAA/up72NLnAZezO9Hdi8mNd4d9UP+N6zZZpILHCPWkWmlTYNv/xijHF3u5vKxyZf3bFBH7TFJDwhsI0535Mbxz4AAA", "kurta": "UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAA4BaJYgCdAEfUm4LBtTCcAD+7/njS0zZJdXw/GsgG6a/+ByzQTW66MsqNtuM4Jl7rQbmYTmkFrGb94rRnF1r1oSzDQ7Gi3pNg/pmgAAA", "mobile": "UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoMABAAA4BaJbACdAD8v0vU7CgA/owA+nf337O0fzwoskhr+JEAfhFEEHE0H4Hgkb4bPzZmtOm/cxyZxzfVrPhwb6kRr9JiSA2zMGL5DDYgAA==", "pharmacy": "UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMABAAA4BaJbACdLoABDAAAP7u9CehJ9/6FfJ4SpwXb/zbwWb7/Rh/KywL+kofE0x32PxbI9H0VTAAAAA=", "ring": "UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMABAAA4BaJaACdAEOgj226TgAAP74TfVTBj87gmwQr3vm6P73/F2nnQUMm4oeCoKD47rhSMmqxIldHQAAAA==", "salon": "UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMABAAA4BaJYwCdAEO+0kvNHAA/vDrmPdZVQQfhaV34Bj4qKAV2qegb81mlwuLgdDpFzztbQ50AAAA", "shoes": "UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMABAAA4BaJQBOgCFsm8zEYEIAAP72kczBxLZ+iWEBHDWE9uEhD2admk/P+V7hI3tADyOW47Mbb4tpleAAAA==", "shop": "UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoMAAgAA4BaJYwCw7EQXArrKQQAAP7tEDkI3nTZ/WL0+SmN8mZJO+3K5NtV8pDb6Yr8Z3CNYbosAAAA", "sofa": "UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAA4BaJaACdAD0fmm2nr5IAAD+6u1VIHQ8Iicx1AZxPVVx208D5TDNxX3tvnHltEDSA3Mqq0mAWNl6RJozb2NRxV7aGnKBjS0WSfxkAAAA"};
 // tiny preview + right-sized photo for the screen
 const lq=k=>`background-image:url(data:image/webp;base64,${LQ[k]})`;
 const pic=(k,alt='',sizes='(min-width:820px) 260px,150px',a=480,b=960)=>`<img class="ph" src="img/${k}-${a}.webp" srcset="img/${k}-${a}.webp ${a}w,img/${k}-${b}.webp ${b}w" sizes="${sizes}" alt="${alt}" loading="lazy" decoding="async">`;
-const T=Object.fromEntries(TILES.map(t=>[t[0],t]));
+const T=Object.fromEntries([...TILES,['tote','Bag'],['card','Card'],['cups','Cup'],['mphone','Phone'],['mpaper','Letterhead'],['minsta','Instagram']].map(t=>[t[0],t]));
 const tile=(k,style='',cls='',post=0)=>{const [,type,line,dark]=T[k],l=post?line:type;return `<div class="tile photo ${dark?'dk':''} ${cls}" style="${lq(k)};${style}">${pic(k,l,cls==='big'?'(min-width:820px) 380px,240px':undefined)}<b>${l}</b></div>`};
 const $=id=>document.getElementById(id);
 const bub=(t,col,pos)=>`<span class="bubble" style="background:${col};--b:${col};${pos}">${t}</span>`;
@@ -573,9 +572,9 @@ $('fan').innerHTML=[['ring',-110,-14,18],['chai',-74,-9,6],['grocery',-38,-4,0],
  +bub('Yeh kis ka hai?',K,'left:6%;top:0')+bub('Wah!',K,'right:4%;top:4px');
 $('casc').innerHTML=[['ring','left:0;top:30px'],['salon','left:19%;top:56px'],['kurta','left:38%;top:84px'],['food','left:58%;top:62px']]
  .map(([k,st])=>tile(k,st)).join('')+bub('Naya hai?',K,'left:8%;top:0')+bub('Kahan milega?',K,'right:6%;top:36px');
-$('stack').innerHTML=[['sofa',-12,-46],['cake',-7,-28],['mobile',-2,-10],['ring',3,8],['grocery',8,26],['food',13,44]]
- .map(([k,r,x],i)=>tile(k,`transform:translateX(${x}px) rotate(${r}deg);z-index:${i}`)).join('').replace(/<b>.*?<\/b>/g,'');
-$('kit').innerHTML=['sofa','cake','mobile','ring','grocery','food'].map(k=>tile(k)).join('').replace(/<b>.*?<\/b>/g,'');
+$('stack').innerHTML=[['tote',-12,-46],['card',-7,-28],['cups',-2,-10],['mphone',3,8],['mpaper',8,26],['minsta',13,44]]
+ .map(([k,r,x],i)=>tile(k,`transform:translateX(${x}px) rotate(${r}deg);z-index:${i}`)).join('');
+$('kit').innerHTML=['tote','card','cups','mphone','mpaper','minsta'].map(k=>tile(k)).join('');
 $('gal').innerHTML=tile('sofa','','big')+['ring','pharmacy','food','grocery','salon','mobile','shoes','book'].map(k=>tile(k)).join('');
 // photo spots written in the page as data-ph
 document.querySelectorAll('[data-ph]').forEach(e=>{const k=e.dataset.ph,big=!e.classList.contains('th');if(!big)e.style.cssText=lq(k);e.innerHTML=pic(k,'',big?'(min-width:820px) 1100px,100vw':'68px')});
