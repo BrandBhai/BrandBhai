@@ -247,11 +247,13 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
 .ba:focus-within{outline:3px solid var(--chili);outline-offset:3px}
 .ba .lb{position:absolute;bottom:14px;background:#fff;border-radius:99px;padding:5px 13px;font-size:.82rem;font-weight:700}
 /* chat */
-.chat{background:#EFE9DD;border-radius:26px;border:8px solid var(--ink);min-height:440px;padding:16px 14px;display:flex;flex-direction:column;gap:9px;justify-content:flex-end}
-.msg{max-width:82%;padding:10px 14px;border-radius:18px 18px 18px 5px;background:#fff;align-self:flex-start}
+.chat{background:#EFE9DD;border-radius:26px;border:8px solid var(--ink);overflow:hidden}
+.who2{display:flex;align-items:center;gap:10px;background:var(--card);padding:10px 14px;font:800 1.1rem var(--fd);position:relative;z-index:2}
+.talk{padding:16px 14px;display:flex;flex-direction:column;gap:9px;justify-content:flex-end;overflow:hidden}
+.anim .talk{height:460px}
+.msg{flex:none;max-width:82%;padding:10px 14px;border-radius:18px 18px 18px 5px;background:#fff;align-self:flex-start}
 .msg.me{background:#D5F5C9;align-self:flex-end;border-radius:18px 18px 5px 18px}
-.anim .chat .msg:not(:first-child){opacity:0;transform:translate3d(0,18px,0) scale(.9)}
-.anim .chat .msg:not(:first-child).on{opacity:1;transform:none;transition:opacity .25s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.anim .talk .msg:not(.on){display:none}
 .steps{list-style:none;margin-top:24px}
 .steps li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
 .steps b{font:800 1.9rem/1 var(--fd);min-width:1.1em}
@@ -426,12 +428,22 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
    <li><b>3</b><div><strong>OK karein</strong><span>Hum banate hain, aap WhatsApp par dekhte hain.</span></div></li>
   </ol>
  </div>
- <div class="chat" id="chat">
-  <p class="msg me">Assalam o Alaikum! Logo aur page dono chahiye.</p>
-  <p class="msg">Wa alaikum assalam! Karobar kya hai, aur kahan hai?</p>
-  <p class="msg me">Bakery hai, Nazimabad mein.</p>
-  <p class="msg">Zabardast. Yeh raha plan aur rate. Aaram se dekh lein.</p>
-  <p class="msg me">Pasand aaya. Shuru karein bhai!</p>
+ <div class="chat">
+  <div class="who2"><img src="img/logo.webp" alt="" width="34" height="36"><strong>BrandBhai</strong></div>
+  <div class="talk" id="chat">
+   <p class="msg me">Assalam o Alaikum! Apni bakery ke liye website aur page dono chahiye.</p>
+   <p class="msg">Wa alaikum assalam! Zaroor. Bakery kahan hai, aur kitne arse se chal rahi hai?</p>
+   <p class="msg me">Nazimabad mein, 6 saal ho gaye. Lekin customer sirf mohalle ke hain.</p>
+   <p class="msg">Samajh gaya. Abhi online kuch hai, Instagram ya website?</p>
+   <p class="msg me">Instagram hai, par post karne ka waqt nahi milta.</p>
+   <p class="msg">Phir aap ke liye Famous package theek rahega: har mahine 8 posts aur 2 reels. Website alag se bana denge.</p>
+   <p class="msg me">Achha. Aur rate?</p>
+   <p class="msg">Yeh raha poora plan aur rate. Aaram se dekh lein, koi jaldi nahi.</p>
+   <p class="msg me">Theek laga. Design pehle dekh sakta hoon?</p>
+   <p class="msg">Bilkul. Pehla design yahin bhejenge. Aap OK karenge, tab aage barhenge.</p>
+   <p class="msg me">Done. Shuru karein bhai!</p>
+   <p class="msg">Bismillah! Aap bakery sambhalein, online kaam ab hamara.</p>
+  </div>
  </div>
 </section>
 
@@ -753,7 +765,11 @@ function startMotion(){
   let rl=0;const rf=all('#vReel .fade'),rc=all('#vReel .cap'),pg=document.querySelector('.prog i');
   every($('vReel'),1900,()=>{rl=(rl+1)%rf.length;turnOn(rf,rl);turnOn(rc,rl);pg.animate([{transform:`scaleX(${rl/rf.length})`},{transform:`scaleX(${(rl+1)/rf.length})`}],{duration:1900,fill:'forwards'})});
   // the chat plays by itself, then starts again
-  const ms=all('#chat .msg');let ci=0;every($('chat'),1500,()=>{if(ci<ms.length)ms[ci].classList.add('on');if(++ci>ms.length+3){ci=0;ms.forEach(m=>m.classList.remove('on'))}});
+  const ms=all('#chat .msg');let ci=2;const fresh=()=>ms.forEach((m,k)=>m.classList.toggle('on',k<2));fresh();
+  every($('chat'),1900,()=>{if(ci<ms.length){const m=ms[ci];m.classList.add('on');const h=m.offsetHeight+9;
+    ms.slice(Math.max(0,ci-7),ci).forEach(x=>x.animate([{transform:`translate3d(0,${h}px,0)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}));
+    m.animate([{transform:'translate3d(0,24px,0) scale(.85)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.3,1.4,.5,1)'})}
+   if(++ci>ms.length+3){ci=2;fresh()}});
   // the before and after line shows once that it can move
   const nb=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;nb.disconnect();const t0=performance.now();const go=t=>{const p=(t-t0)/2600;if(ba.dataset.used)return;ba.style.setProperty('--x',(50+Math.sin(Math.min(1,p)*Math.PI*2)*30*(1-Math.min(1,p)*.3))+'%');if(p<1)requestAnimationFrame(go);else ba.style.setProperty('--x','50%')};requestAnimationFrame(go)},{threshold:.55});nb.observe(ba);
   // gallery: one tile at a time rolls over to a new photo
