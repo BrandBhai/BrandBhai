@@ -324,7 +324,6 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
 .gap .no li::before,.gap .no li::after{content:"";position:absolute;left:1px;top:12px;width:14px;height:3px;border:0;border-radius:3px;background:var(--yellow);transform:rotate(45deg)}
 .gap .no li::after{transform:rotate(-45deg)}
 .fix{font:800 1.3rem/1.2 var(--fd);margin-top:18px}
-.go1{min-height:58px;padding:0 34px;font-size:1.14rem}
 .fab{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
 .fab.rest{transform:translate3d(0,90px,0);opacity:0;pointer-events:none}
 .fab.full b,.fab.full span{white-space:nowrap}
@@ -360,7 +359,6 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
  </h1>
  <div class="fan" id="fan"></div>
  <p class="sub">Logo, social media, AI reels aur website. Karachi ke har karobar ke liye, sab ek hi jagah se.</p>
- <div class="btns"><a class="btn y go1" href="#services">Apna plan banayein</a></div>
 </section>
 
 <section class="split" id="services">
@@ -638,7 +636,7 @@ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dat
 // before and after line
 const ba=$('ba'),bar=ba.querySelector('input');bar.oninput=()=>{ba.dataset.used=1;ba.style.setProperty('--x',bar.value+'%')};
 // the button steps aside for the opening buttons and for the last step
-const hide=new Set();new IntersectionObserver(es=>{es.forEach(e=>hide[e.isIntersecting?'add':'delete'](e.target));fab.classList.toggle('rest',hide.size>0)}).observe(document.querySelector('.center .btns'));
+const hide=new Set();new IntersectionObserver(es=>{es.forEach(e=>hide[e.isIntersecting?'add':'delete'](e.target));fab.classList.toggle('rest',hide.size>0)}).observe(document.querySelector('.center .sub'));
 new IntersectionObserver(es=>{es.forEach(e=>hide[e.isIntersecting?'add':'delete'](e.target));fab.classList.toggle('rest',hide.size>0)}).observe($('final'));
 
 /* ================= motion ================= */
@@ -679,7 +677,7 @@ function startMotion(){
  // hero runs on its own clock
  const hero=$('fan').closest('section'),wait=(e,ms)=>e.style.setProperty('--wait',ms+'ms');
  all('.say').forEach(split);
- wait(hero.querySelector('.sub'),1100);wait(hero.querySelector('.btns'),1250);
+ wait(hero.querySelector('.sub'),1100);
  $('fan').querySelectorAll('.bubble').forEach((b,i)=>wait(b,1850+i*160));
 
  // 3. scroll-linked movement. Runs off the main thread where the browser can (ScrollTimeline),
