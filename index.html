@@ -54,8 +54,8 @@ nav a{padding:11px 0;font-weight:500}
 .tile.photo.dk::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000a)}
 .fan .tile,.casc .tile,.stack .tile{box-shadow:0 18px 40px -12px #0005}
 .tile.photo b{z-index:2}
-.tile.photo:not(.dk) b{right:auto;left:9px;bottom:9px;background:#fff;border-radius:99px;padding:5px 10px;font-size:.8rem;white-space:nowrap;max-width:calc(100% - 18px)}
-.gal .tile.photo:not(.dk) b{font-size:.68rem;padding:4px 8px}
+.tile.photo:not(.dk)>b{color:var(--ink);right:auto;left:9px;bottom:9px;background:#fff;border-radius:99px;padding:5px 10px;font-size:.8rem;white-space:nowrap;max-width:calc(100% - 18px)}
+.gal .tile.photo:not(.dk)>b{font-size:.68rem;padding:4px 8px}
 .bubble{position:absolute;z-index:6;padding:4px 12px;border-radius:99px;font-size:.78rem;font-weight:700;color:#fff;background:var(--ink);white-space:nowrap}
 .bubble::after{content:"";position:absolute;left:14px;bottom:-6px;border:6px solid transparent;border-top-color:inherit;border-bottom:0;border-top-color:var(--b,#111110)}
 
@@ -136,7 +136,7 @@ nav a{padding:11px 0;font-weight:500}
 .duo{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .big2{position:relative;border-radius:24px;min-height:470px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;overflow:hidden}
 .big2 .art{position:absolute;top:10px;left:10%;width:80%;height:46%}
-.big2>*:not(.ph){position:relative;z-index:2}
+.big2>*:not(.slides){position:relative;z-index:2}
 .big2.shade::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#000d);z-index:1}
 .big2.fade::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#FAFAF7 62%);z-index:1}
 .big2 p{margin:8px 0 16px;max-width:30ch}
@@ -146,8 +146,6 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
 .fg ul{list-style:none;columns:2}
 .fg li a{display:block;padding:7px 0}
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--yellow);color:var(--ink);border-color:var(--yellow);box-shadow:0 8px 20px #0003}
-#toast{position:fixed;left:16px;right:16px;bottom:76px;z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;max-width:420px;margin:auto}
-#toast[hidden]{display:none}
 
 @media(min-width:820px){
  #menuBtn{display:none}
@@ -215,6 +213,28 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
 .anim .in .pic .art{animation:pin 1s .25s both}
 @keyframes pin{0%{opacity:0;transform:translate3d(0,-110%,0);animation-timing-function:cubic-bezier(.5,0,.9,.6)}10%{opacity:1}50%{transform:translate3d(0,0,0) scale(1.08,.9);animation-timing-function:cubic-bezier(.1,.5,.4,1)}70%{transform:translate3d(0,-9%,0);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{opacity:1;transform:none}}
 .scrub{will-change:transform}
+/* hero lines, one after another; the main tagline gets its own yellow block */
+.says{display:grid;min-height:3.1em;align-items:center}
+.say{grid-area:1/1;visibility:hidden}
+.say.main{visibility:visible}
+.say.on:not(.main){visibility:hidden}
+.anim .say,.anim .say.main,.anim .say.on:not(.main){visibility:visible;pointer-events:none}
+.box{display:inline-block;position:relative;padding:.16em .34em .22em;font-size:1.12em;z-index:0}
+.box::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--yellow);border-radius:.24em;box-shadow:0 .07em 0 var(--ink)}
+.anim .say .w{transition:opacity .28s ease-in,transform .34s ease-in;transition-delay:calc(var(--i)*22ms);transform:translate3d(0,-.5em,0)}
+.anim .say.pre .w{transition:none;transform:translate3d(0,.6em,0)}
+.anim .say.on .w{opacity:1;transform:none;transition:opacity .45s ease-out,transform .7s cubic-bezier(.16,.84,.24,1);transition-delay:calc(var(--i)*85ms + 160ms)}
+.anim .box{transform:rotate(-2deg)}
+.anim .box::before{transform:scale(0,1);transform-origin:0 50%;opacity:0;transition:opacity .2s .1s,transform .3s ease-in}
+.anim .say.on .box::before{transform:none;opacity:1;transition:transform .55s cubic-bezier(.2,1.25,.4,1)}
+/* photo slides */
+.slides{position:absolute;inset:0;overflow:hidden}
+.sl{position:absolute;inset:0;background-size:cover;background-position:center;transform:translate3d(101%,0,0)}
+.sl.on{transform:none}
+.sl.go{transition:transform .95s cubic-bezier(.7,0,.2,1)}
+.sl.out{transform:translate3d(-101%,0,0)}
+.swap{position:absolute;inset:0;z-index:3;overflow:hidden;border-radius:inherit}
+.swap>.tile{position:absolute!important;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:inherit;grid-area:auto!important}
 /* weak phone: same show, lighter paint */
 .lite .trav .tile,.lite .tile{box-shadow:none}
 /* the floating button waits until the opening buttons have scrolled away */
@@ -231,7 +251,13 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
 <main id="top">
 
 <section class="center" style="padding-top:44px">
- <h1>Aap ka kaam zabardast. Ab nazar bhi aaye.</h1>
+ <h1 class="says" id="says" aria-label="BrandBhai: From Local to Known">
+  <span class="say on">Hum Banayein, Aap Kamayein</span>
+  <span class="say">We Make You Famous</span>
+  <span class="say main"><span class="box">From Local to Known</span></span>
+  <span class="say">Branding Done Right</span>
+  <span class="say">Aap ka kaam zabardast. Ab nazar bhi aaye.</span>
+ </h1>
  <div class="fan" id="fan"></div>
  <p class="sub">Karachi ke chhote karobaron ke liye branding, social media aur online presence.</p>
  <div class="btns"><a class="btn wa" href="#">WhatsApp karein</a><a class="btn o" href="#services">Services dekhein</a></div>
@@ -241,7 +267,7 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
  <div>
   <p class="eyebrow">Hamari services</p>
   <h2>Banayein,<br><span class="hl">chamkayein</span> aur<br>barhein.</h2>
-  <p class="sub">Logo se le kar Google Maps tak. Aap dukaan sambhalein, online kaam hum sambhalein.</p>
+  <p class="sub">Logo se le kar website tak. Aap dukaan sambhalein, online kaam hum sambhalein.</p>
   <div class="btns"><a class="btn wa" href="#">Baat karein</a><a class="btn o" href="#packages">Packages</a></div>
  </div>
  <div class="casc" id="casc"></div>
@@ -250,17 +276,17 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
 <section>
  <p class="eyebrow">Har qisam ka karobar</p>
  <h2>Aap ki dukaan,<br>aap ki pehchaan.</h2>
- <div class="banner"><div id="bannerArt"></div><span class="tag">STOCK PHOTO</span><a class="btn y" href="#work">Sample dekhein</a></div>
+ <div class="banner"><div id="bannerArt"></div><span class="tag">SAMPLE</span><a class="btn y" href="#work">Sample dekhein</a></div>
 </section>
 
 <section style="padding-block:20px">
  <h3>In platforms par kaam</h3>
- <div class="chips"><span>Google Maps</span><span>WhatsApp Business</span><span>Instagram</span><span>Facebook</span><span>Foodpanda (food)</span></div>
+ <div class="chips"><span>WhatsApp Business</span><span>Instagram</span><span>Facebook</span><span>Foodpanda (food)</span></div>
 </section>
 
 <section class="statement center">
  <div class="stack" id="stack"></div>
- <p>Chahe aap <span class="ic" data-a="salon"></span> salon chalayein ya <span class="ic" data-a="grocery"></span> dukaan, hum aap ko <em>mohalle se aage</em> <span class="ic" data-a="pin"></span> pohanchane mein madad karte hain.</p>
+ <p>Chahe aap <span class="ic" data-a="salon"></span> salon chalayein ya <span class="ic" data-a="grocery"></span> dukaan, hum aap ko <em>mohalle se aage</em> <span class="ic" data-a="up"></span> pohanchane mein madad karte hain.</p>
 </section>
 
 <section class="split">
@@ -288,9 +314,9 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
  <h2>Har dukaan ki ek kahani hai</h2>
  <div class="cards" style="text-align:left">
   <article class="fc"><div class="pic tile" style="aspect-ratio:auto;border-radius:0;background:#111110" data-art="reel"></div><div class="txt"><h3>AI video reels</h3><p>Aap ke products aur kaam ki chhoti, tez videos.</p><a class="btn o wa" href="#">Poochein</a></div></article>
-  <article class="fc"><div class="pic tile" style="aspect-ratio:auto;border-radius:0;background:#FFD60A" data-art="pin"></div><div class="txt"><h3>Google Maps setup</h3><p>Aas paas ke log aap ko dhoond sakein.</p><a class="btn o wa" href="#">Poochein</a></div></article>
+  <article class="fc"><div class="pic tile" style="aspect-ratio:auto;border-radius:0;background:#FFD60A" data-art="cam"></div><div class="txt"><h3>Social media</h3><p>Aap ka page hum chalayein: posts, captions aur planning.</p><a class="btn o wa" href="#">Poochein</a></div></article>
   <article class="fc"><div class="pic tile" style="aspect-ratio:auto;border-radius:0;background:#EFE9DA" data-art="phone"></div><div class="txt"><h3>WhatsApp Business</h3><p>Catalog, timing aur orders ek jagah.</p><a class="btn o wa" href="#">Poochein</a></div></article>
-  <article class="fc dark"><span>Logo</span><span style="opacity:.6">Rate list / menu</span>Aap ki pehchaan<span style="opacity:.6">Posts aur ads</span><span>Website</span></article>
+  <article class="fc dark"><span>Logo</span><span style="opacity:.6">Social media</span>Aap ki pehchaan<span style="opacity:.6">Posts aur ads</span><span>Website</span></article>
  </div>
 </section>
 
@@ -309,7 +335,7 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
  <h2>Apne budget ke hisaab se</h2>
  <div class="plans">
   <div class="plan"><h3>Monthly</h3><p class="price">Rate poochein</p><p>Har mahine ka saath.</p><ul><li>Social media posts</li><li>AI reels</li><li>WhatsApp updates</li></ul><a class="btn wa" href="#">WhatsApp par poochein</a></div>
-  <div class="plan hot"><h3>6 months</h3><p class="price">Rate poochein</p><p>Lamba plan, lagataar growth.</p><ul><li>Monthly wala sab kuch</li><li>Ads aur strategy</li><li>Google Maps care</li></ul><a class="btn wa" href="#">WhatsApp par poochein</a></div>
+  <div class="plan hot"><h3>6 months</h3><p class="price">Rate poochein</p><p>Lamba plan, lagataar growth.</p><ul><li>Monthly wala sab kuch</li><li>Ads aur strategy</li></ul><a class="btn wa" href="#">WhatsApp par poochein</a></div>
   <div class="plan"><h3>One-time</h3><p class="price">Rate poochein</p><p>Payment pehle.</p><ul><li>Logo aur branding</li><li>Website</li><li>Foodpanda (food businesses)</li></ul><a class="btn wa" href="#">WhatsApp par poochein</a></div>
  </div>
 </section>
@@ -326,16 +352,15 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
 </main>
 
 <footer><div class="fg">
- <div><img src="img/logo.webp" alt="BrandBhai" style="height:150px;width:auto"><p class="sub">Karachi. Chhote karobar ka bada bhai.</p><p class="sub" style="font-size:.8rem">Photos: Pexels stock photos, kisi client ki nahi.</p></div>
+ <div><img src="img/logo.webp" alt="BrandBhai" style="height:150px;width:auto"><p class="sub">Karachi. Chhote karobar ka bada bhai.</p><p style="margin-top:12px"><a class="wa" href="#"><b>WhatsApp: +92 345 2657571</b></a></p></div>
  <ul><li><a href="#services">Services</a></li><li><a href="#work">Sample work</a></li><li><a href="#packages">Packages</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></footer>
 
 <a class="btn fab wa" href="#">WhatsApp</a>
-<div id="toast" role="status" hidden>WhatsApp number abhi add nahi hua. Yeh draft hai.</div>
 
 <script>
-// Put the number here later, digits only with country code, e.g. 92XXXXXXXXXX
-const WHATSAPP = "";
+const WHATSAPP = "923452657571";
+const HELLO = "Assalam o Alaikum BrandBhai! Mujhe apne karobar ke baare mein baat karni hai.";
 
 const K='#111110';
 const s=(b)=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
@@ -381,18 +406,21 @@ $('fan').innerHTML=[['ring',-110,-14,18],['book',-74,-9,6],['grocery',-38,-4,0],
  .map(([k,x,r,t],i)=>tile(k,`--x:${x}px;--r:${r}deg;--t:${t}px;z-index:${4-Math.abs(i-3)}`)).join('')
  +bub('@dukaan',K,'left:6%;top:0')+bub('@salon',K,'right:4%;top:4px');
 $('casc').innerHTML=[['ring','left:0;top:30px'],['salon','left:19%;top:56px'],['kurta','left:38%;top:84px'],['food','left:58%;top:62px']]
- .map(([k,st])=>tile(k,st)).join('')+bub('@jewellers',K,'left:8%;top:0')+bub('@burger',K,'right:6%;top:36px');
-$('bannerArt').innerHTML=pic('shop','A corner shop glowing in the evening','(min-width:820px) 1120px,420px',900,2000);
+ .map(([k,st])=>tile(k,st)).join('')+bub('@dukaan',K,'left:8%;top:0')+bub('@brandbhai',K,'right:6%;top:36px');
+// a set of photos that slide on by themselves
+const slides=(ks,sizes)=>`<div class="slides">${ks.map(([k,alt,a=480,b=960],i)=>`<div class="sl${i?'':' on'}" style="${lq(k)}">${pic(k,alt,sizes,a,b)}</div>`).join('')}</div>`;
+$('bannerArt').innerHTML=slides([['shop','A corner shop glowing in the evening',900,2000],['kurta','Clothes in a boutique'],['salon','Salon scissors'],['cake','A bakery cake'],['sofa','A yellow armchair in a showroom']],'(min-width:820px) 1120px,420px');
 $('bannerArt').parentElement.style.cssText=lq('shop');
 $('stack').innerHTML=[['sofa',-12,-46],['cake',-7,-28],['mobile',-2,-10],['ring',3,8],['grocery',8,26],['food',13,44]]
  .map(([k,r,x],i)=>tile(k,`transform:translateX(${x}px) rotate(${r}deg);z-index:${i}`)).join('').replace(/<span class="tag">SAMPLE<\/span>|<b>.*?<\/b>/g,'');
 $('kit').innerHTML=['sofa','cake','mobile','ring','grocery','food'].map(k=>tile(k)).join('').replace(/<span class="tag">SAMPLE<\/span>|<b>.*?<\/b>/g,'');
-$('scroller').innerHTML=[['ring','Logo aur branding'],['cake','Social media posts'],['food','Menu / rate list'],['gym','Ad creative']]
+$('scroller').innerHTML=[['ring','Logo aur branding'],['cake','Social media posts'],['food','AI video reels'],['kurta','Website'],['shoes','WhatsApp Business'],['salon','Logo aur branding'],['grocery','Social media posts'],['gym','Ad creative']]
  .map(([k,n])=>`<figure>${tile(k)}<figcaption>${n} (sample)</figcaption></figure>`).join('');
 $('gal').innerHTML=tile('sofa','','big')+['ring','pharmacy','food','grocery','salon','mobile','shoes','book'].map(k=>tile(k)).join('');
-document.querySelectorAll('.slot').forEach(e=>{e.parentElement.style.backgroundImage=lq(e.dataset.p).slice(17);e.outerHTML=pic(e.dataset.p,e.dataset.t,'(min-width:820px) 540px,320px')});
+const SLOT={chai:[['chai','Hands holding a cup of tea'],['ring','Gold bangles'],['shoes','Shoes and a watch']],chair:[['chair','Yellow armchair beside a small table'],['grocery','A bag of vegetables'],['book','A row of books']]};
+document.querySelectorAll('.slot').forEach(e=>e.outerHTML=slides(SLOT[e.dataset.p],'(min-width:820px) 540px,320px'));
 const ic=a=>a.map(k=>`<span>${s(ART[k])}</span>`).join('');
-$('icons1').innerHTML=ic(['shop','chat','cam','up','pin','star']);
+$('icons1').innerHTML=ic(['shop','chat','cam','up','reel','star']);
 $('icons2').innerHTML=ic(['salon','kurta','grocery','mobile','gym','pharmacy','sofa','chai']);
 // white drawings need a dark circle
 $('icons2').querySelectorAll('span').forEach((e,i)=>e.style.background=[K,K,'#fff','#fff',K,'#fff',K,K][i]);
@@ -406,11 +434,7 @@ const nav=$('nav'),mb=$('menuBtn');
 const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
 mb.onclick=()=>setMenu(!nav.classList.contains('open'));
 nav.onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
-let tm;
-document.querySelectorAll('.wa').forEach(a=>{
- if(WHATSAPP){a.href='https://wa.me/'+WHATSAPP;a.target='_blank';a.rel='noopener'}
- else a.onclick=e=>{e.preventDefault();$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,3000)};
-});
+document.querySelectorAll('.wa').forEach(a=>{a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(HELLO)}`;a.target='_blank';a.rel='noopener'});
 
 /* ================= motion ================= */
 const root=document.documentElement,anim=root.classList.contains('anim');
@@ -436,7 +460,7 @@ function startMotion(){
    if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){if(t)f.append(' ');return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}
    else if(c.nodeType===1&&c.classList.contains('ic')){c.classList.add('w');c.style.setProperty('--i',i++)}
    else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)};
- const once=all('h1,section h2,.statement p,section .sub');once.forEach(split);
+ const once=all('section h2,.statement p,section .sub');once.forEach(split);
  all('section .sub').forEach(e=>e.style.setProperty('--gap','22ms'));
  // 2. blocks slide up
  const block=(q,from)=>all(q).forEach((e,k)=>{e.classList.add('r');e.style.setProperty('--i',[...e.parentElement.children].indexOf(e)%6);if(from)e.style.setProperty('--from',typeof from==='function'?from(k):from);once.push(e)});
@@ -450,7 +474,7 @@ function startMotion(){
    const t=e.target;t.classList.add('in');seen.unobserve(t);setTimeout(()=>t.classList.add('done'),2200)}),{rootMargin:'0px 0px -9% 0px'});
  // hero runs on its own clock
  const hero=$('fan').closest('section'),wait=(e,ms)=>e.style.setProperty('--wait',ms+'ms');
- wait(hero.querySelector('h1'),120);hero.querySelector('h1').style.setProperty('--gap','95ms');
+ all('.say').forEach(split);
  wait(hero.querySelector('.sub'),1100);wait(hero.querySelector('.btns'),1250);
  $('fan').querySelectorAll('.bubble').forEach((b,i)=>wait(b,1850+i*160));
 
@@ -476,6 +500,7 @@ function startMotion(){
  fan.forEach((d,i)=>d.firstChild.classList.add(i===3?'first':'deal'));
  const FAN=[[-110,18,-14],[-74,6,-9],[-38,0,-4],[0,-4,0],[38,0,4],[74,6,9],[110,18,14]],goFan={0:0,6:1,5:2,3:3};
  const STACK=[[-46,0,-12],[-28,0,-7],[-10,0,-2],[8,0,3],[26,0,8],[44,0,13]];
+ const decks={};
  const journey=(host,cards,small,ratio,midY,home,spread,targets,to)=>{
   const wide=innerWidth>=820,H=pos(host),top=H.y-H.h/2,vw=root.clientWidth,t0=pos(targets[0]),W=t0.w,F=small/W;
   const cy=top+midY,ty=targets.reduce((a,t)=>a+pos(t).y,0)/targets.length,tx=targets.reduce((a,t)=>a+pos(t).x,0)/targets.length;
@@ -490,6 +515,7 @@ function startMotion(){
    // where this card sits when the pack is still closed
    d.firstChild.style.setProperty('--home',`rotate(${-hr}deg) translate3d(${-x0/F}px,${-hy/F}px,0) scale(.96)`);
    scrub(d,s0,s1,at,18)});
+  decks[host.id]={cards,spread:[s0,s1],home:cards.map((d,i)=>[home[i][0]*spread,home[i][1],home[i][2],F]),land:cards.map((d,i)=>{const g=to(i);if(g===undefined)return null;const T=pos(targets[g]);return[T.x-H.x,T.y-cy,0,1]})};
   host.querySelectorAll('.bubble').forEach(b=>scrub(b,s0,mix(s0,s1,.18),p=>({opacity:1-p})));
   targets[0].parentElement.querySelectorAll('.bubble').forEach((b,i)=>scrub(b,mix(s0,s1,.86+i*.06),mix(s0,s1,1)+40+i*30,p=>{const e=sm(p),o=e+Math.sin(p*Math.PI)*.22;return{opacity:cl(p*5),transform:`scale(${o.toFixed(3)}) rotate(${(-14*(1-e)).toFixed(1)}deg)`}},8))};
  const build=()=>{live.forEach(a=>a.cancel());live=[];const wide=innerWidth>=820,vh=innerHeight;
@@ -497,8 +523,8 @@ function startMotion(){
   journey($('stack'),stack,112,1,84,STACK,1,[...$('kit').querySelectorAll('.tile')],i=>i);
   const ban=document.querySelector('.banner'),B=pos(ban),bt=B.y-B.h/2;
   scrub(ban,bt-vh,bt-vh*.3,p=>({transform:`scale(${mix(.84,1,sm(p))})`}),4);
-  scrub(ban.querySelector('.ph'),bt-vh,bt+B.h,p=>({transform:`scale(${mix(1.28,1.02,p)})`}));
-  all('.big2').forEach(b=>{const P=pos(b),t=P.y-P.h/2;scrub(b.querySelector('.ph'),t-vh,t+P.h,p=>({transform:`scale(${mix(1.22,1.02,p)})`}))});
+  scrub(ban.querySelector('.slides'),bt-vh,bt+B.h,p=>({transform:`scale(${mix(1.28,1.02,p)})`}));
+  all('.big2').forEach(b=>{const P=pos(b),t=P.y-P.h/2;scrub(b.querySelector('.slides'),t-vh,t+P.h,p=>({transform:`scale(${mix(1.22,1.02,p)})`}))});
   // gallery: one big photo shrinks into place, the rest open around it
   const G=pos($('gal')),gt=G.y-G.h/2,k=Math.min(1.42,G.w/pos($('gal').firstChild).w);
   [...$('gal').children].forEach((e,i)=>{const P=pos(e),dx=G.x-P.x,dy=G.y-P.y;e.style.zIndex=i?1:3;
@@ -509,6 +535,43 @@ function startMotion(){
  let rt,w=innerWidth,h=root.scrollHeight;
  const again=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===w&&Math.abs(root.scrollHeight-h)<4)return;w=innerWidth;h=root.scrollHeight;build()},180)};
  addEventListener('resize',again);if('ResizeObserver'in window)new ResizeObserver(again).observe(document.body);
+ autoplay();
+
+ // 4. nothing stays still: every photo group moves on by itself while it is on screen
+ function autoplay(){
+  const every=(el,ms,fn)=>{let on=false,busy=false;new IntersectionObserver(e=>on=e[e.length-1].isIntersecting,{threshold:.25}).observe(el);
+   el.addEventListener('pointerdown',()=>{busy=true;setTimeout(()=>busy=false,5000)},{passive:true});
+   setInterval(()=>{if(on&&!busy&&!document.hidden)fn()},ms)};
+  // hero lines
+  const says=all('.say'),order=[0,1,2,3,4,2];let at=0;
+  const say=()=>{const old=says[order[at]];at=(at+1)%order.length;const nw=says[order[at]];
+   nw.classList.add('pre');void nw.offsetWidth;nw.classList.remove('pre');old.classList.remove('on');nw.classList.add('on');
+   setTimeout(say,order[at]===2?4600:2500)};
+  setTimeout(say,3000);
+  // card decks: each card moves to the next place, the end card slips round the back
+  const step=(id)=>{const D=decks[id];if(!D)return;const y=scrollY,[s0,s1]=D.spread;const P=y<=s0+4?D.home:y>=s1-4?D.land:null;if(!P)return;
+   const ix=D.cards.map((d,i)=>i).filter(i=>P[i]).sort((a,b)=>P[a][0]-P[b][0]||a-b);
+   if(id==='stack'&&P===D.land)ix.sort((a,b)=>a-b);
+   const tiles=ix.map(i=>D.cards[i].firstChild),n=ix.length;
+   tiles.forEach((t,k)=>{const to=(k+n-1)%n,A=P[ix[k]],B=P[ix[to]],host=D.cards[ix[to]];t.classList.remove('first','deal');host.append(t);
+    const rel=`rotate(${-B[2]}deg) translate3d(${(A[0]-B[0])/B[3]}px,${(A[1]-B[1])/B[3]}px,0) rotate(${A[2]}deg)`,rest=`rotate(${-B[2]}deg) translate3d(0,0,0) rotate(${B[2]}deg)`;
+    if(k)t.animate([{transform:rel},{transform:rest}],{duration:850,easing:'cubic-bezier(.5,0,.15,1)'});
+    else t.animate([{transform:rel+' scale(1)',opacity:1},{transform:rel+' scale(.6)',opacity:0,offset:.4},{transform:rest+' scale(.6)',opacity:0,offset:.55},{transform:rest+' scale(1)',opacity:1}],{duration:850,easing:'ease-in-out'})})};
+  setTimeout(()=>every($('fan'),2600,()=>step('fan')),1600);
+  every($('casc'),2600,()=>{if(scrollY>=decks.fan.spread[1]-4)step('fan')});
+  every($('stack'),2600,()=>step('stack'));
+  every($('kit'),2400,()=>{if(scrollY>=decks.stack.spread[1]-4)step('stack')});
+  // sliding photos
+  all('.slides').forEach((h,n)=>every(h.parentElement,3300+n*350,()=>{const s=[...h.children],i=s.findIndex(x=>x.classList.contains('on')),a=s[i],b=s[(i+1)%s.length];
+   s.forEach(x=>{if(x!==a)x.classList.remove('go','out')});void b.offsetWidth;a.classList.add('go','out');b.classList.add('go','on');a.classList.remove('on')}));
+  // sample carousel walks on and loops
+  const sc=$('scroller');every(sc,2700,()=>{const w=sc.children[1].offsetLeft-sc.children[0].offsetLeft;sc.scrollTo({left:sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-8?0:sc.scrollLeft+w,behavior:'smooth'})});
+  // gallery: one tile at a time rolls over to a new photo
+  const keys=TILES.map(x=>x[0]),cells=[...$('gal').children].map(e=>({e,k:(e.querySelector('img').getAttribute('src').match(/img\/(\w+)-/)||[])[1]}));let q=0;const turn=[0,5,2,7,4,1,8,3,6];
+  every($('gal'),1500,()=>{const c=cells[turn[q++%turn.length]],used=cells.map(x=>x.k),free=keys.filter(k=>!used.includes(k)),k=free[q%free.length];c.k=k;
+   const box=document.createElement('div');box.className='swap';box.innerHTML=tile(k,'',c.e.classList.contains('big')?'big':'');const old=c.e.querySelector(':scope>.swap');c.e.append(box);
+   box.firstChild.animate([{transform:'translate3d(0,101%,0)'},{transform:'none'}],{duration:800,easing:'cubic-bezier(.7,0,.2,1)'}).onfinish=()=>old&&old.remove()});
+ }
  // weak phone check: time real frames during the opening
  let f=[],p0=0;const probe=t=>{if(p0)f.push(t-p0);p0=t;if(f.length<45)requestAnimationFrame(probe);else if(f.sort((a,b)=>a-b)[30]>26)root.classList.add('lite')};
  setTimeout(()=>requestAnimationFrame(probe),300);

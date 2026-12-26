@@ -7,8 +7,8 @@ Mobile-first landing page for BrandBhai, Karachi. Plain HTML, CSS and JavaScript
 
 Open `index.html` in a browser to see it, or upload the folder to any static host.
 
-## Before launch
-- Set `WHATSAPP` in the script in `index.html` (digits only, with country code). Until then the WhatsApp buttons show a draft notice.
+## Notes
+- The WhatsApp number is `WHATSAPP` near the top of the script in `index.html`.
 - The text, headline and package details are drafts.
 
 ## Credits
