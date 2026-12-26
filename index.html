@@ -310,6 +310,7 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
 .slip{background:#D5F5C9;color:var(--ink);border-radius:22px 22px 6px 22px;padding:18px;white-space:pre-line;overflow-wrap:anywhere;align-self:start}
 .final .btn{width:100%;justify-content:center;min-height:58px;font-size:1.12rem;margin-top:18px}
 /* the button that follows you */
+.go1{min-height:58px;padding:0 34px;font-size:1.14rem}
 .fab{transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
 .fab.rest{transform:translate3d(0,90px,0);opacity:0;pointer-events:none}
 .fab.full b,.fab.full span{white-space:nowrap}
@@ -323,6 +324,7 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
  .final{margin-inline:32px;padding:80px 40px}.final .in2{grid-template-columns:1.1fr 1fr;align-items:center}
  .fab.full{left:auto;gap:26px}
 }
+@media(min-width:820px){.says{min-height:2.1em}.center .fan{margin-top:14px;height:262px}#top>section:first-child{padding-top:26px!important}}
 @media(max-width:819px){.view{aspect-ratio:1/1.05}}
 </style>
 </head>
@@ -344,7 +346,7 @@ footer{background:#F0EEE7;padding:40px 20px 100px}
  </h1>
  <div class="fan" id="fan"></div>
  <p class="sub">Logo, social media, AI reels aur website. Karachi ke har karobar ke liye, sab ek hi jagah se.</p>
- <div class="btns"><a class="btn" href="#services">Apna plan banayein</a><a class="btn o wa" href="#">Free mashwara lein</a></div>
+ <div class="btns"><a class="btn y go1" href="#services">Apna plan banayein</a></div>
 </section>
 
 <section class="split" id="services">
@@ -536,21 +538,21 @@ const ART={
  star:p('M50 6l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 38l31-4z',K),
  shop:p('M14 42h72v50H14z','#fff',`stroke="${K}" stroke-width="6"`)+p('M10 18h80l4 24q-10 12-21 0q-11 12-23 0q-12 12-23 0q-11 12-21 0z',K)+'<rect x="40" y="62" width="20" height="30" fill="#111110"/>'
 };
-// post card: photo, unused, headline, light text
+// photo card: photo, type of business, post headline (social media feed only), light text
 const TILES=[
- ['salon','','Naya look?',1],['kurta','','Eid collection'],['grocery','','Aaj ka fresh'],['mobile','','Naye phone'],
- ['gym','','Aaj se shuru'],['pharmacy','','Khayal rakhein'],['sofa','','Ghar sajayein',1],['ring','','Shaadi season',1],
- ['book','','Admission open'],['cake','','Abhi bana hai',1],['food','','Bhook lagi?',1],['shoes','','Naye size',1]];
+ ['salon','Barber, salon','Naya look?',1],['kurta','Boutique','Eid collection'],['grocery','Kiryana store','Aaj ka fresh'],['mobile','Mobile shop','Naye phone'],
+ ['gym','Gym','Aaj se shuru'],['pharmacy','Medical store','Khayal rakhein'],['sofa','Furniture','Ghar sajayein',1],['ring','Jewellers','Shaadi season',1],
+ ['book','Tuition centre','Admission open'],['cake','Bakery','Abhi bana hai',1],['food','Food vendor','Bhook lagi?',1],['shoes','Shoe shop','Naye size',1],['chai','Restaurant','Aaj ka khaas',1]];
 const LQ={"tote": "UklGRmAAAABXRUJQVlA4IFQAAABQAgCdASoMAA8AA4BaJbACdH8AE51LbRwP3gAA/uuFcecgTcFp+FMAfw6I0xCcMfuZqY0d2xmNIdft35S0pW84DJQ68QQ9DQh17ttP22A688mYIAA=","card": "UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAA8AA4BaJZQC7ACGVCWzyAD8U4o1Z/M2Rpa4jCkibqn4alS4J1PiJiBCbB5x20UauTnoH2SrYMirt2QAAA==","cups": "UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAA8AA4BaJQBOj+ADAb9sIAAA/vd4yX5XRoZ7hQFoNHIJgWUrzcvPF/m+WntTan1LIV5Z0k6/4NMLQUNurwAA","book": "UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoMABAAA4BaJbACdAEPCrSm8AD+7VgrvO+yY9hf8ER66zxoZ+mI80bF2zCPZv/I0kmLGP5Gd/6y4jhNY2N7+BM/YxiMIAAA", "cake": "UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoMABAAA4BaJbACdAEQCQ/+v1AAAP4fQLccUB3wcWl9h0KefEoB5/MvDUv1cVaDeN6e8qnObX3vjVoU8ODWLdTj87w9uj4enhDRfCm8tcfylsh1QHc16BWBzFDZoYx/MuMxIXAA", "chai": "UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoMABIAPu1iqU2ppaOiMAgBMB2JYwCsAB7CxvOqiCEua9UAAP7sV6bFty02ys+jt36js0KTJUTqxsNPYSYDjU427rm7hXmx+NkWP4oshpaIm6erIIVFuBzP7tanzlY4E5OAAA==", "chair": "UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoMABIAPu1iqU2ppaOiMAgBMB2JagCdACHNCB28fJ3ZygAA/t6Oc9erPMxW6q0veUINg+XwKL9ZLsAqRfdNJxLr/c0+c6E+NY8+dqT/tB6Y5WOVAgsgU42bt9gAAA==", "food": "UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoMABAAA4BaJbACdDiMwUWKts4KBtAA/vnIajQ8VDP3PjiV+pPzmli3m6/14GoyeyCx9s+6AVxtisNUIwHCulcd5YlK+O+wCwS1uTVjCibxzXmwzGqlcmm0q+NJW4AA", "grocery": "UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMABAAA4BaJQAAXOyeVM5ySgAA/vTXs7jSXoT8n8ZdtQLvzo1GYVBDwyrYjjKJLv//7Zl2KgFBGzKZGAAAAA==", "gym": "UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoMABAAA4BaJbACdLoAAv4swiiPuAAA/up72NLnAZezO9Hdi8mNd4d9UP+N6zZZpILHCPWkWmlTYNv/xijHF3u5vKxyZf3bFBH7TFJDwhsI0535Mbxz4AAA", "kurta": "UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAA4BaJYgCdAEfUm4LBtTCcAD+7/njS0zZJdXw/GsgG6a/+ByzQTW66MsqNtuM4Jl7rQbmYTmkFrGb94rRnF1r1oSzDQ7Gi3pNg/pmgAAA", "mobile": "UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoMABAAA4BaJbACdAD8v0vU7CgA/owA+nf337O0fzwoskhr+JEAfhFEEHE0H4Hgkb4bPzZmtOm/cxyZxzfVrPhwb6kRr9JiSA2zMGL5DDYgAA==", "pharmacy": "UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMABAAA4BaJbACdLoABDAAAP7u9CehJ9/6FfJ4SpwXb/zbwWb7/Rh/KywL+kofE0x32PxbI9H0VTAAAAA=", "ring": "UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMABAAA4BaJaACdAEOgj226TgAAP74TfVTBj87gmwQr3vm6P73/F2nnQUMm4oeCoKD47rhSMmqxIldHQAAAA==", "salon": "UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMABAAA4BaJYwCdAEO+0kvNHAA/vDrmPdZVQQfhaV34Bj4qKAV2qegb81mlwuLgdDpFzztbQ50AAAA", "shoes": "UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMABAAA4BaJQBOgCFsm8zEYEIAAP72kczBxLZ+iWEBHDWE9uEhD2admk/P+V7hI3tADyOW47Mbb4tpleAAAA==", "shop": "UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoMAAgAA4BaJYwCw7EQXArrKQQAAP7tEDkI3nTZ/WL0+SmN8mZJO+3K5NtV8pDb6Yr8Z3CNYbosAAAA", "sofa": "UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoMABAAA4BaJaACdAD0fmm2nr5IAAD+6u1VIHQ8Iicx1AZxPVVx208D5TDNxX3tvnHltEDSA3Mqq0mAWNl6RJozb2NRxV7aGnKBjS0WSfxkAAAA"};
 // tiny preview + right-sized photo for the screen
 const lq=k=>`background-image:url(data:image/webp;base64,${LQ[k]})`;
 const pic=(k,alt='',sizes='(min-width:820px) 260px,150px',a=480,b=960)=>`<img class="ph" src="img/${k}-${a}.webp" srcset="img/${k}-${a}.webp ${a}w,img/${k}-${b}.webp ${b}w" sizes="${sizes}" alt="${alt}" loading="lazy" decoding="async">`;
 const T=Object.fromEntries(TILES.map(t=>[t[0],t]));
-const tile=(k,style='',cls='')=>{const [,,l,dark]=T[k];return `<div class="tile photo ${dark?'dk':''} ${cls}" style="${lq(k)};${style}">${pic(k,l,cls==='big'?'(min-width:820px) 380px,240px':undefined)}<b>${l}</b></div>`};
+const tile=(k,style='',cls='',post=0)=>{const [,type,line,dark]=T[k],l=post?line:type;return `<div class="tile photo ${dark?'dk':''} ${cls}" style="${lq(k)};${style}">${pic(k,l,cls==='big'?'(min-width:820px) 380px,240px':undefined)}<b>${l}</b></div>`};
 const $=id=>document.getElementById(id);
 const bub=(t,col,pos)=>`<span class="bubble" style="background:${col};--b:${col};${pos}">${t}</span>`;
 
-$('fan').innerHTML=[['ring',-110,-14,18],['book',-74,-9,6],['grocery',-38,-4,0],['food',0,0,-4],['pharmacy',38,4,0],['kurta',74,9,6],['salon',110,14,18]]
+$('fan').innerHTML=[['ring',-110,-14,18],['chai',-74,-9,6],['grocery',-38,-4,0],['food',0,0,-4],['pharmacy',38,4,0],['kurta',74,9,6],['salon',110,14,18]]
  .map(([k,x,r,t],i)=>tile(k,`--x:${x}px;--r:${r}deg;--t:${t}px;z-index:${4-Math.abs(i-3)}`)).join('')
  +bub('Yeh kis ka hai?',K,'left:6%;top:0')+bub('Wah!',K,'right:4%;top:4px');
 $('casc').innerHTML=[['ring','left:0;top:30px'],['salon','left:19%;top:56px'],['kurta','left:38%;top:84px'],['food','left:58%;top:62px']]
@@ -564,7 +566,7 @@ document.querySelectorAll('[data-ph]').forEach(e=>{const k=e.dataset.ph,big=!e.c
 // the four big services show themselves
 const layer=(k,i,alt='')=>`<div class="fade${i?'':' on'}" style="${lq(k)}">${pic(k,alt,'(min-width:820px) 540px,100vw')}</div>`;
 $('vLogo').innerHTML=[['tote','BrandBhai logo bag par'],['card','BrandBhai logo card par'],['cups','BrandBhai logo cup par']].map(([k,a],i)=>layer(k,i,a)).join('');
-$('vFeed').innerHTML=[['kurta','food','ring','grocery'],['cake','shoes','salon','sofa']].map(c=>{const h=c.map(k=>tile(k)).join('');return `<div class="col">${h}<div aria-hidden="true">${h}</div></div>`}).join('');
+$('vFeed').innerHTML=[['kurta','food','ring','grocery'],['cake','shoes','salon','sofa']].map(c=>{const h=c.map(k=>tile(k,'','',1)).join('');return `<div class="col">${h}<div aria-hidden="true">${h}</div></div>`}).join('');
 const CAPS=[['food','Ruko.'],['chai','Pehle chai.'],['cake','Phir yeh.'],['shoes','Ab chalein?']];
 $('vReel').innerHTML=CAPS.map(([k],i)=>layer(k,i)).join('')+CAPS.map(([,c],i)=>`<p class="cap${i?'':' on'}">${c}</p>`).join('')+'<div class="prog"><i></i></div>';
 const ic=a=>a.map(k=>`<span>${s(ART[k])}</span>`).join('');
