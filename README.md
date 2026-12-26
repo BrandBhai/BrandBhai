@@ -14,3 +14,4 @@ Open `index.html` in a browser to see it, or upload the folder to any static hos
 ## Credits
 - Photos: Pexels stock photos. Shop names on them are samples, not real clients.
 - Fonts: Bricolage Grotesque and Figtree, SIL Open Font License.
+- Owner reviews: add real quotes to `REVIEWS` in the script in `index.html`. A review shows only when its text is there.
