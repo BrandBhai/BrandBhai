@@ -49,7 +49,7 @@ const cap=$('#capt'),rail=$('#rail'),dot=$('#raildot');
 rail.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{touch();const c=mod(Math.round(T),N);let d=mod(i-c,N);if(d>N/2)d-=N;T=Math.round(T)+d});
 const mod=(a,n)=>((a%n)+n)%n,rel=(v,s)=>mod(v-s+HALF,ALL)-HALF,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=t=>t*t*(3-2*t);
 let H,d,ws,gap,U,XS,phone,vw,P=1400;
-const size=()=>{const w=stage.clientWidth,h=innerHeight;phone=w<=767;vw=stage.closest('section').clientWidth;H=phone?Math.min(w*.6,h*.4):Math.min(h*.42,w*.28);
+const size=()=>{const w=stage.clientWidth,h=innerHeight;phone=w<=767;vw=stage.closest('section').clientWidth;/* room above for the line that says who we are */H=phone?Math.min(w*.6,h*(h<720?.28:.31)):Math.min(h*.37,w*.28);
  if(phone){d=H*.56;ws=H*.12;gap=H*.04;U=H*1.05}else{d=H*1.5;ws=H*.16;gap=H*.04;U=H*1.6}
  XS=[0];for(let u=0;u<3*U;u+=2)XS.push(XS[XS.length-1]+2/(1+Math.pow(u/U,1.6)));
  stage.style.setProperty('--H',H+'px');stage.style.setProperty('--d',d+'px');stage.style.setProperty('--ws',ws+'px');stage.style.setProperty('--fit',phone?d/360:d/960);
@@ -75,7 +75,7 @@ const frame=t=>{raf=0;if(!stage.isConnected)return;const dt=Math.min(.05,(t-last
 const kick=()=>{if(!raf&&seen){last=performance.now();raf=requestAnimationFrame(frame)}};
 const change=a=>{const dir=act<0?0:(mod(a-act,N)<=N/2?1:-1);act=a;const p=S[a];
  sites.forEach((x,i)=>x.firstChild.classList.toggle('play',i===a&&!calm));
- const old=cap.querySelector('.in');const nw=document.createElement('div');nw.className='in';nw.innerHTML=`<h2>${p.n}</h2><p class="cat"><i></i>${p.c}<em>Sample concept</em></p><p>${p.d}</p>`;cap.append(nw);
+ const old=cap.querySelector('.in');const nw=document.createElement('div');nw.className='in';nw.innerHTML=`<h2>${p.n}</h2><p class="cat"><i></i>Website for a ${p.c==='Real estate'?'property dealer':p.c.toLowerCase()}<em>Sample concept</em></p><p>${p.d}</p>`;cap.append(nw);
  if(old){old.classList.replace('in','out');if(dir&&!calm){const o={duration:650,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'};old.animate([{transform:'none'},{transform:`translate3d(${-dir*105}%,0,0)`}],o).onfinish=()=>old.remove();nw.animate([{transform:`translate3d(${dir*105}%,0,0)`},{transform:'none'}],o)}else old.remove()}
  const bs=rail.querySelectorAll('button');bs.forEach((b,i)=>b.setAttribute('aria-current',i===a));const b=bs[a];dot.style.transform=`translate3d(${b.offsetLeft+b.offsetWidth/2-6}px,0,0)`};
 const go=n=>{T=Math.round(T)+n;touch()};

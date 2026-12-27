@@ -579,7 +579,7 @@ nav .btn svg{margin-left:-4px}
 .say2{position:absolute;left:calc(var(--w)*.85);bottom:calc(var(--w)*.85);width:max-content;max-width:min(250px,62vw);background:#fff;border:3px solid var(--ink);border-radius:20px 20px 20px 4px;padding:10px 15px;font-weight:600;line-height:1.3;transform:scale(0) rotate(-8deg);transform-origin:0 100%;will-change:transform;transition:transform .35s cubic-bezier(.3,1.5,.5,1);visibility:hidden}
 .gtalk .say2{transform:none;visibility:visible}.go2{display:none;flex-wrap:wrap;gap:7px;margin-top:10px}.menu .go2{display:flex}.go2 a,.go2 button{min-height:40px;display:inline-flex;align-items:center;padding:0 13px;border-radius:99px;border:0;background:var(--yellow);font-weight:700;font-size:.93rem}.go2 .bye{background:#eee}
 body:has(.fab.full:not(.rest)) #guide{bottom:78px}body:has(#sheet:not([hidden])) #guide,body:has(nav.open) #guide{display:none}
-@media(max-width:767px){#guide{--w:calc(72px*var(--gs,1))}.say2{font-size:.95rem}#guide.gup{transform:translate3d(0,calc(-100svh + 178px),0)}#guide.gup .say2{bottom:auto;top:12px;left:calc(var(--w) + 6px);border-radius:4px 20px 20px 20px;transform-origin:0 0}#guide.hide.gup{transform:translate3d(-190px,calc(-100svh + 178px),0)}}
+@media(max-width:767px){#guide{--w:calc(72px*var(--gs,1))}.say2{font-size:.95rem}#guide.gup{transform:translate3d(0,calc(-100svh + 82px),0)}#guide.gup .say2{bottom:auto;top:12px;left:calc(var(--w) + 6px);border-radius:4px 20px 20px 20px;transform-origin:0 0}#guide.hide.gup{transform:translate3d(-190px,calc(-100svh + 82px),0)}}
 @media(prefers-reduced-motion:reduce){#guide,#guide *{animation:none!important;transition:none!important}}
 /* guide: anywhere on the screen, any size, more moods */
 #guide.free.free{left:0;top:0;bottom:auto;transform:translate3d(var(--gx),var(--gy),0);transition:none}#guide.free.hide{transform:translate3d(-260px,var(--gy),0);transition:transform .6s}
@@ -635,3 +635,17 @@ body:has(.fab.full:not(.rest)) #guide{bottom:78px}body:has(#sheet:not([hidden]))
 @media(min-width:820px){.soc{grid-template-columns:.85fr 1.150fr;gap:64px}.wall button{height:300px}.bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}.bento .big4{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}.rev3{grid-column:span 2;grid-row:span 1;aspect-ratio:auto!important}.dfeed{height:470px}}
 .big4 .cap4{background:var(--yellow)}.bento .big4,.bento .sw{box-shadow:0 0 0 1px var(--line)}
 @media(min-width:768px){#guide.gup{transform:translate3d(0,-62px,0)}#guide.hide.gup{transform:translate3d(-190px,-62px,0)}}
+
+/* phones: on the first screen the guide waits in the header, beside the logo */
+@media(max-width:767px){#guide.gup:not(.free){left:88px;--w:calc(54px*var(--gs,1))}#guide.gup:not(.free) .say2{left:0;top:calc(var(--w)*1.25);max-width:62vw}}
+/* four things we do */
+.four{list-style:none;display:grid;gap:12px}.four a{display:grid;grid-template-columns:auto 1fr;column-gap:16px;height:100%;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:20px 18px;align-content:start;transition:transform .3s cubic-bezier(.3,1.4,.5,1),border-color .2s}.four a:hover{transform:translateY(-6px);border-color:var(--ink)}
+.four .hdr{grid-row:1/4;display:block;position:relative}.four .ic3{width:66px;height:66px}.four .no{position:absolute;left:-8px;top:-10px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:800 .95rem/28px var(--fd);text-align:center}
+.four h3{font-size:1.55rem}.four p{margin-top:5px;line-height:1.35}.four .tg{color:var(--mut);font-size:.92rem;margin-top:7px}.four a:hover .ic3{animation:wob .5s}
+/* two real websites */
+.real{display:grid;gap:26px;margin-top:28px}.real a{display:block}.real b{display:block;font:800 1.6rem var(--fd);margin-top:14px}.real a>span{display:flex;justify-content:space-between;color:#fffb}.real a>span i{font-style:normal;font-weight:700;color:var(--yellow)}.real .shot{border-color:#000;border-radius:18px;border-bottom-width:9px;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}.real a:hover .shot{transform:translateY(-6px)}
+#our-work .shot div{aspect-ratio:4/3}
+@media(min-width:820px){.four{grid-template-columns:repeat(4,1fr);gap:16px}.four a{display:block;padding:28px 22px}.four .ic3{width:84px;height:84px}.four h3{margin-top:16px}.four .tg{display:block}.real{grid-template-columns:1fr 1fr;gap:32px}}
+/* phones: the twelve businesses as small tiles, and plans side by side to swipe */
+@media(max-width:819px){.inds{grid-template-columns:1fr 1fr 1fr;gap:12px 10px;border:0;background:none;border-radius:0;overflow:visible}.inds li{display:block;padding:0;text-align:center}.inds i{display:block;width:100%;height:auto;aspect-ratio:1}.inds .no,.inds p{display:none}.inds h3{font-size:.95rem;line-height:1.15;margin-top:7px}
+.svcp .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 20px 8px;scroll-padding:0 20px;scrollbar-width:none}.svcp .plans::-webkit-scrollbar{display:none}.svcp .plan{flex:0 0 82%;scroll-snap-align:start}}
