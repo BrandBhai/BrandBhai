@@ -49,7 +49,7 @@ const cap=$('#capt'),rail=$('#rail'),dot=$('#raildot');
 rail.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{touch();const c=mod(Math.round(T),N);let d=mod(i-c,N);if(d>N/2)d-=N;T=Math.round(T)+d});
 const mod=(a,n)=>((a%n)+n)%n,rel=(v,s)=>mod(v-s+HALF,ALL)-HALF,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=t=>t*t*(3-2*t);
 let H,d,ws,gap,U,XS,phone,vw,P=1400;
-const size=()=>{const w=stage.clientWidth,h=innerHeight;phone=w<=767;vw=stage.closest('section').clientWidth;/* room above for the line that says who we are */H=phone?Math.min(w*.6,h*(h<720?.28:.31)):Math.min(h*.37,w*.28);
+const size=()=>{const w=stage.clientWidth,h=Math.max(innerHeight,640);phone=w<=767;vw=stage.closest('section').clientWidth;/* room above for the line that says who we are */H=phone?Math.min(w*.6,h*(h<720?.28:.31)):Math.min(h*.37,w*.28);
  if(phone){d=H*.56;ws=H*.12;gap=H*.04;U=H*1.05}else{d=H*1.5;ws=H*.16;gap=H*.04;U=H*1.6}
  XS=[0];for(let u=0;u<3*U;u+=2)XS.push(XS[XS.length-1]+2/(1+Math.pow(u/U,1.6)));
  stage.style.setProperty('--H',H+'px');stage.style.setProperty('--d',d+'px');stage.style.setProperty('--ws',ws+'px');stage.style.setProperty('--fit',phone?d/360:d/960);
@@ -58,6 +58,9 @@ const scl=u=>1/(1+Math.pow(Math.abs(u)/U,1.6)),xsc=u=>{const q=Math.min(Math.abs
 const B=r=>Math.abs(r)<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)*.5,F=r=>r*(ws+gap)+(d-ws+1.4*gap)*B(r);
 let s=N,T=N,act=-1,seen=true,raf=0,last=0,used=false,dirty=true,hov=-1,tx=0,ty=0,gx=0,gy=0,open=false,drag=null,moved=false;
 const touch=()=>{used=true;kick()};
+/* ---- the headline: the last words and their colour change by themselves, or on a tap ---- */
+const line=$('#line');if(line){const W=[...line.querySelectorAll('.wd b')];let w=0,at=0;const turn=()=>{at=performance.now();W[w].classList.remove('on');w=(w+1)%W.length;W[w].classList.add('on');line.parentElement.dataset.c=w};
+ line.onclick=turn;if(!calm)setInterval(()=>{if(stage.isConnected&&seen&&!open&&!document.hidden&&performance.now()-at>2400)turn()},2800)}
 /* ---- one loop for everything ---- */
 const frame=t=>{raf=0;if(!stage.isConnected)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;
  if(calm)s=T;else s+=(T-s)*(1-Math.exp(-(drag&&moved?18:5.2)*dt));if(Math.abs(T-s)<.0004)s=T;
@@ -97,7 +100,9 @@ if(!calm)setInterval(()=>{if(!used&&seen&&!open&&!document.hidden&&stage.isConne
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;area.classList.toggle('off',!seen);kick()}).observe(area);
 /* ---- case study ---- */
 const sheet=$('#sheet');let from='',back=null;
-const show=()=>{if(open)return;const p=S[act],c=it.findIndex((q,v)=>Math.abs(rel(v,s))<.5),r=it[c].sc.getBoundingClientRect();open=true;back=document.activeElement;
+/* the phone's back button closes the project, not the website */
+let closing=false;addEventListener('popstate',()=>{if(open&&stage.isConnected)hide(true)});
+const show=()=>{if(open)return;const p=S[act],c=it.findIndex((q,v)=>Math.abs(rel(v,s))<.5),r=it[c].sc.getBoundingClientRect();open=true;back=document.activeElement;try{history.pushState({bbs:1},'')}catch(_){}
  from=`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 14px)`;
  const msg=encodeURIComponent(`Hello BrandBhai! I want a website like the ${p.n} sample (${p.c}).`);
  sheet.innerHTML=`<button class="x" type="button" aria-label="Close">Close</button><div class="cs"><div class="ct"><p class="cat"><i></i>${p.c}<em>Sample concept</em></p><h2 id="csn">${p.n}</h2><h3>The goal</h3><p>${p.g}</p><h3>What we would build</h3><p>${p.w}</p><h3>Features</h3><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="vb" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Get a website like this</a></div><div class="cv"><div class="ink"><div class="win"><div class="roll">${mock(act,'tall play')}</div></div></div><div class="pw"><div class="roll">${mock(act,'ph tall play')}</div></div></div></div>`;
@@ -110,7 +115,7 @@ const show=()=>{if(open)return;const p=S[act],c=it.findIndex((q,v)=>Math.abs(rel
 const ink=e=>{const g=document.getElementById('inkg'),box=e.getBoundingClientRect(),W=e.clientWidth,Hh=e.clientHeight;const pts=[[.5,.45,.75],[.2,.25,.5],[.82,.2,.5],[.15,.75,.55],[.85,.8,.55],[.5,.08,.45],[.5,.95,.5]],R=Math.hypot(W,Hh);
  g.innerHTML='';const cs=pts.map(([x,y,r])=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x*W);c.setAttribute('cy',y*Hh);c.setAttribute('r',0);g.append(c);return[c,r*R]});if(phone)g.removeAttribute('filter');else g.setAttribute('filter','url(#inkf)');
  e.style.mask=e.style.webkitMask='url(#inkm)';const t0=performance.now()+420;const f=t=>{if(!open){e.style.mask=e.style.webkitMask='';return}const p=(t-t0)/1300;cs.forEach(([c,r],i)=>{const q=clamp((p-i*.06)/.64,0,1);c.setAttribute('r',r*(1-Math.pow(1-q,3)))});if(p<1.05)requestAnimationFrame(f);else e.style.mask=e.style.webkitMask=''};requestAnimationFrame(f)};
-const hide=()=>{if(!open)return;const end=()=>{sheet.hidden=true;sheet.innerHTML='';document.documentElement.style.overflow='';open=false;back&&back.focus&&back.focus({preventScroll:true});kick()};if(calm)return end();sheet.scrollTop=0;sheet.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:from}],{duration:850,easing:'cubic-bezier(.76,0,.18,1)',fill:'forwards'}).onfinish=function(){end();this.cancel()}};
+const hide=fromBack=>{if(!open||closing)return;closing=true;if(fromBack!==true)try{if(history.state&&history.state.bbs)history.back()}catch(_){}const end=()=>{sheet.hidden=true;sheet.innerHTML='';document.documentElement.style.overflow='';open=closing=false;back&&back.focus&&back.focus({preventScroll:true});kick()};if(calm)return end();sheet.scrollTop=0;sheet.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:from}],{duration:850,easing:'cubic-bezier(.76,0,.18,1)',fill:'forwards'}).onfinish=function(){end();this.cancel()}};
 size();let rz;addEventListener('resize',()=>{if(!stage.isConnected)return;clearTimeout(rz);rz=setTimeout(()=>{if(stage.clientWidth!==vw||!phone){size();act>=0&&change2();kick()}},120)});
 const change2=()=>{const b=rail.querySelectorAll('button')[act];dot.style.transform=`translate3d(${b.offsetLeft+b.offsetWidth/2-6}px,0,0)`};
 frame(performance.now());window.bbShelf={go,show};

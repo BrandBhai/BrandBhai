@@ -19,7 +19,8 @@ if(!document.getElementById('fan'))T.home=/contact/.test(location.pathname+docum
 T.plans='Three ways to start. Pick one.';
 const ACT=[['jump','Wheee!'],['spin','Round and round!'],['dance','I love this song!'],['wave','Hello there!'],['laugh','Ha ha, that tickles!'],['shake','No, no, not the belly!'],['love','I like you too!'],['sing','La la laaa!'],['wow','Wow, a visitor!'],['flip','Watch this!']],FX={love:'\u2665\uFE0E',sing:'\u266A',wow:'!',dizzy:'\u2605'};
 let n=0,k=0,hideT,sleepT,said={},cur='';
-const say=(t,menu,ms=4600)=>{tip.textContent=t;g.classList.toggle('menu',!!menu);g.classList.add('gtalk');clearTimeout(hideT);hideT=setTimeout(()=>g.classList.remove('gtalk','menu'),menu?9000:ms)};
+const small=innerWidth<768,FEW=['social','branding','start'];
+const say=(t,menu,ms=small?3000:4600)=>{if(!t)return;tip.textContent=t;g.classList.toggle('menu',!!menu);g.classList.add('gtalk');clearTimeout(hideT);hideT=setTimeout(()=>g.classList.remove('gtalk','menu'),menu?9000:ms)};
 let actT;const act=(c,ms=1300)=>{clearTimeout(actT);pal.classList.remove(...ACT.map(a=>a[0]),'land','dizzy','peek');void pal.offsetWidth;pal.querySelectorAll('.fx i').forEach(i=>i.textContent=FX[c]||'');pal.classList.add(c);actT=setTimeout(()=>pal.classList.remove(c),ms)};
 // nobody around: first a call, then funny crying, then sleep. Any touch, scroll or key cheers it up again.
 const CRY=['Waaah! Nobody is playing with me!','Just one tap? Please?','I washed my awning for you!'];
@@ -53,11 +54,13 @@ const drop=()=>{const h=held;held=null;if(!h||!h.on)return;pal.classList.remove(
 pal.addEventListener('pointerup',drop);pal.addEventListener('pointercancel',drop);
 let was=false;pal.addEventListener('pointerdown',()=>{was=napped},true);pal.onclick=()=>{if(dragged){dragged=false;return}wake();const a=ACT[n++%ACT.length];if(!calm)act(a[0]);say(was?'I was not sleeping!':a[1]+' Where shall we go?',true);was=false};
 g.querySelector('.bye').onclick=()=>{act('wave');setTimeout(()=>g.classList.add('hide'),700);try{sessionStorage.setItem('bb-guide','off')}catch(_){}};
+// out of the way while somebody fills in the form
+addEventListener('focusin',e=>g.classList.toggle('shy',!!e.target.closest('input:not([type=range]),select,textarea')));addEventListener('focusout',()=>g.classList.remove('shy'));
 if(!off){
- setTimeout(()=>{g.classList.remove('hide');if(!calm){pal.classList.add('walk');setTimeout(()=>{pal.classList.remove('walk');act('wave')},1300)}setTimeout(()=>{if(cur==='showcase'&&innerWidth<768)return;if(cur&&!said[cur]){said[cur]=1;say(T[cur])}else say('Hello! I am your guide. Tap me.')},1500)},1800);wake();
+ setTimeout(()=>{g.classList.remove('hide');if(!calm){pal.classList.add('walk');setTimeout(()=>{pal.classList.remove('walk');act('wave')},1300)}setTimeout(()=>{if(small)return;if(cur&&!said[cur]){said[cur]=1;say(T[cur])}else say('Hello! I am your guide. Tap me.')},1500)},1800);wake();
  // small emotes on its own while people read
  if(!calm)setInterval(()=>{if(!g.isConnected||document.hidden||mood||held||g.classList.contains('hide')||g.classList.contains('gtalk'))return;act(['peek','sing','wave','love','dance','wow','flip','jump'][k++%8],1500)},9000);
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cur=e.target.id;g.classList.toggle('gup',cur==='showcase');if(g.classList.contains('hide'))return;if(T[cur]&&!said[cur]&&!(cur==='showcase'&&innerWidth<768)){said[cur]=1;wake();say(T[cur]);if(!calm)act(['wave','jump'][Object.keys(said).length%2])}}),{rootMargin:'-45% 0px -54% 0px'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cur=e.target.id;g.classList.toggle('gup',cur==='showcase');if(g.classList.contains('hide'))return;if(T[cur]&&!said[cur]&&(!small||FEW.includes(cur))){said[cur]=1;wake();say(T[cur]);if(!calm)act(['wave','jump'][Object.keys(said).length%2])}}),{rootMargin:'-45% 0px -54% 0px'});
  document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
  // eyes follow the pointer or the finger
  let q=0,ex=0,ey=0;addEventListener('pointermove',e=>{ex=e.clientX;ey=e.clientY;if(q||!g.isConnected)return;q=requestAnimationFrame(()=>{q=0;const r=pal.getBoundingClientRect(),dx=ex-r.left-r.width/2,dy=ey-r.top-r.height*.5,l=Math.hypot(dx,dy)||1,k=Math.min(1,l/90);pup.style.transform=`translate(${(dx/l*4*k).toFixed(1)}px,${(dy/l*4.6*k).toFixed(1)}px)`})},{passive:true});

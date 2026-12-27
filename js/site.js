@@ -166,14 +166,14 @@ function startMotion(){
  const journey=(host,cards,small,ratio,midY,home,spread,targets,to)=>{
   const wide=innerWidth>=820,H=pos(host),top=H.y-H.h/2,vw=root.clientWidth,t0=pos(targets[0]),W=t0.w,F=small/W;
   const cy=top+midY,ty=targets.reduce((a,t)=>a+pos(t).y,0)/targets.length,tx=targets.reduce((a,t)=>a+pos(t).x,0)/targets.length;
-  const s0=Math.max(0,cy-innerHeight*(host.id==='fan'?.34:.42)),s1=Math.max(s0+260,ty-innerHeight*.6);
+  const s0=Math.max(0,cy-innerHeight*(host.id==='fan'?.34:.42)),s1=Math.max(s0+260,ty-innerHeight*(wide?.6:.82));
   const side=wide?(host.id==='fan'?tx:vw-70):(host.id==='fan'?vw-22:vw+8);
   cards.forEach((d,i)=>{const h=W/ratio;d.style.width=W+'px';d.style.left=(H.w/2-W/2)+'px';d.style.top=(midY-h/2)+'px';
    const [hx,hy,hr]=home[i],x0=hx*spread,g=to(i),T=g===undefined?null:pos(targets[g]);
    const at=p=>{const a=sm(p/.4),b=T?sm((p-.55)/.45):0;
     const px=mix(mix(x0,side-H.x+(i-3)*3,a),T?T.x-H.x:0,b),py=mix(mix(hy,(i-3)*2,a),0,b)+mix(0,(T?T.y:ty)-cy,p);
     const r=mix(mix(hr,(i-3)*4,a),0,b),z=mix(mix(F,wide?F*.8:F*.46,a),1,b);
-    return{transform:`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${r.toFixed(2)}deg) scale(${z.toFixed(4)})`,opacity:T?1:1-sm((p-.25)/.2)}};
+    return{transform:`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${r.toFixed(2)}deg) scale(${z.toFixed(4)})`,opacity:T?(wide?1:1-sm((p-.1)/.12)*(1-sm((p-.84)/.12))):1-sm((p-(wide?.25:.1))/(wide?.2:.12))}};
    // where this card sits when the pack is still closed
    d.firstChild.style.setProperty('--home',`rotate(${-hr}deg) translate3d(${-x0/F}px,${-hy/F}px,0) scale(.96)`);
    scrub(d,s0,s1,at,18)});
