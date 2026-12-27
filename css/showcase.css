@@ -6,7 +6,10 @@
 #showcase.drag{cursor:grabbing}
 #showcase button,#showcase a{font-family:inherit}
 .grain{position:absolute;inset:0;z-index:7;pointer-events:none;mix-blend-mode:multiply;opacity:.6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
-.giant{position:absolute;top:calc(var(--c) + 38px);writing-mode:vertical-rl;font:800 min(19vh,12.5vw)/.8 "Inter Tight",sans-serif;letter-spacing:-.03em;color:#141414;transform:translateY(-50%);pointer-events:none}
+/* the dotted words drift through one light, warm colour family; in small steps, so it costs little */
+@property --gc{syntax:"<color>";inherits:false;initial-value:#CDAE72}
+@keyframes tone{0%,100%{--gc:#CDAE72}20%{--gc:#EDBB2E}40%{--gc:#EDA06F}60%{--gc:#E39AA0}80%{--gc:#A9B782}}
+.giant{position:absolute;top:calc(var(--c) + 38px);writing-mode:vertical-rl;font:800 min(19vh,12.5vw)/.8 "Inter Tight",sans-serif;letter-spacing:-.03em;color:transparent;background:radial-gradient(circle,var(--gc) 38%,transparent 43%) 0 0/6px 6px;-webkit-background-clip:text;background-clip:text;animation:tone 24s steps(14) infinite;transform:translateY(-50%);pointer-events:none}
 .giant.l{left:3vw;transform:translateY(-50%) rotate(180deg)}.giant.rr{right:3vw}
 #shelf{position:absolute;inset:0;perspective:1400px;perspective-origin:50% var(--c)}
 .it{position:absolute;left:50%;top:var(--c);width:0;height:0;transform-style:preserve-3d;will-change:transform}
@@ -41,7 +44,7 @@
 #cur.big::before{transform:scale(2.3);background:#FFD400;border-width:0}#cur.big::after{transform:scale(0)}#cur.big b{transform:translate(-50%,-50%)}
 @media(hover:hover) and (pointer:fine){#cur.on{display:block}#showcase,#showcase .it{cursor:none}}
 @media(max-width:767px){
- #showcase{--c:41%;min-height:600px}.giant{font-size:min(15vh,13vw);top:calc(var(--c) + 10px)}.giant.l{left:6px}.giant.rr{right:6px}
+ #showcase{--c:41%;min-height:600px}.giant{font-size:min(15vh,24vw);top:calc(var(--c) + 10px)}.giant.l{left:6px}.giant.rr{right:6px}
  .nav2{width:46px;height:46px}#prevS{left:12px}#nextS{right:12px}.nav2{top:auto;bottom:62px}
  #capt{height:146px}#rail{margin-top:16px;max-width:340px}#rail button{font-size:0;padding:0}
  .under{padding-bottom:6px}.edge span{font-size:calc(var(--ws)*.5)}
@@ -110,8 +113,7 @@
 /* 9 gym */
 .mk9 strong{text-transform:uppercase;font-size:74px}.ph.mk9 strong{font-size:45px}.mq{position:absolute;left:-600px;right:-40px;bottom:-8px;overflow:hidden}.mq b{display:inline-block;white-space:nowrap;font-size:150px;line-height:.85;font-weight:800;letter-spacing:-.05em;color:#ffffff14;animation:mq 12s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}.bars{position:absolute;inset:8% 0 14% 10%;display:flex;align-items:end;gap:14px}.bars i{flex:1;background:#c8ff2e;border-radius:6px 6px 0 0;transform-origin:50% 100%;animation:br 3.4s var(--d) cubic-bezier(.2,.8,.2,1) infinite}@keyframes br{0%{transform:scaleY(.06)}40%,84%{transform:none}100%{transform:scaleY(.06)}}.ph .mq{left:-20px;right:-20px}.ph .mq b{font-size:90px}.mk9 .msec strong{text-transform:none;font-size:44px}.ph.mk9 .msec strong{font-size:27px}
 @media(prefers-reduced-motion:reduce){.mk *{animation:none!important}}
-/* desktop arrows sit beside the button, clear of the big words */
-@media(min-width:768px){.nav2{top:auto;margin:0;bottom:78px}#prevS{left:calc(50% - 160px)}#nextS{right:calc(50% - 160px)}}
 /* phones: plain grain, a blend over the moving shelf costs too much */
 @media(max-width:767px){.grain{mix-blend-mode:normal;opacity:.35}}
 .ph.mk5 .mhero,.ph.mk6 .mhero{grid-template-columns:minmax(0,1fr)}.ph.mk5 .wipe{border-radius:10px}
+@media(prefers-reduced-motion:reduce){.giant{animation:none}}
