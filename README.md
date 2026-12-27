@@ -12,6 +12,6 @@ Open `index.html` in a browser to see it, or upload the folder to any static hos
 - The text, headline and package details are drafts.
 
 ## Credits
-- Photos: Pexels stock photos.
-- Fonts: Bricolage Grotesque and Figtree, SIL Open Font License.
+- Photos: Pexels, free to use. The people in them are not clients.
+- Fonts: Gabarito and Figtree, SIL Open Font License.
 - Owner reviews: add real quotes to `REVIEWS` in the script in `index.html`. A review shows only when its text is there.
