@@ -27,8 +27,8 @@
 #capt{position:relative;overflow:hidden;height:136px;max-width:640px;margin:0 auto}
 #capt>div{position:absolute;inset:0}
 #showcase h2,#sheet h2{font:800 clamp(28px,3.4vw,46px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em}
-.cat{display:flex;gap:9px;align-items:center;justify-content:center;font-weight:600;margin:7px 0 6px}
-.cat i{width:26px;height:4px;border-radius:4px;background:var(--yellow)}.cat em{font-style:normal;font-weight:500;color:var(--muted);border:1px solid #0003;border-radius:99px;padding:1px 10px;font-size:.84rem}
+p.cat{display:flex;gap:9px;align-items:center;justify-content:center;font-weight:600;margin:7px 0 6px}
+p.cat i{width:26px;height:4px;border-radius:4px;background:var(--yellow)}p.cat em{font-style:normal;font-weight:500;color:var(--muted);border:1px solid #0003;border-radius:99px;padding:1px 10px;font-size:.84rem}
 #capt p{color:var(--ink)}
 .vb{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;border:0;background:var(--yellow);color:var(--ink);font:700 1.02rem "Inter Tight",sans-serif;transition:transform .3s var(--ease)}
 .vb:hover{transform:scale(1.05)}.vb:active{transform:scale(.95)}
@@ -54,7 +54,7 @@
 #sheet{--yellow:#FFD400;--ink:#141414;--muted:#6D6A63;--ease:cubic-bezier(.2,.8,.2,1);position:fixed;inset:0;z-index:60;background:#F3F0EA;color:#141414;overflow:auto;overscroll-behavior:contain;clip-path:inset(0)}
 #sheet .x{position:fixed;right:20px;top:18px;z-index:3;min-height:46px;padding:0 20px;border-radius:99px;border:0;background:#141414;color:#fff;font:700 1rem "Inter Tight",sans-serif}
 .cs{display:grid;gap:36px;padding:84px 22px 60px;max-width:1360px;margin:auto}
-.cs .cat{justify-content:flex-start;font-family:"Inter Tight",sans-serif}
+.cs p.cat{justify-content:flex-start;font-family:"Inter Tight",sans-serif}
 #sheet h2{font-size:clamp(44px,6.4vw,96px)}
 #sheet h3{font:700 1rem "Inter Tight",sans-serif;letter-spacing:0;margin:24px 0 5px}
 .ct>p:not(.cat),.ct li{font:400 1.26rem/1.45 Newsreader,serif;max-width:40ch}
