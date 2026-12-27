@@ -1,17 +1,18 @@
 # BrandBhai website
 
-Mobile-first landing page for BrandBhai, Karachi. Plain HTML, CSS and JavaScript in one file, with no build step.
+Mobile-first website for BrandBhai, Karachi. Plain HTML, CSS and JavaScript, with no build step.
 
-- `index.html`: the whole page, including styles, animation and fonts
-- `img/`: photos in two sizes, and the logo
-
-Open `index.html` in a browser to see it, or upload the folder to any static host.
+- `index.html`, `services.html`, `packages.html`, `work.html`, `contact.html`, `privacy.html`, `terms.html`: the pages
+- `css/site.css`, `js/site.js`, `fonts/`: shared by every page
+- `img/`: photos in two sizes, the logo and the sample designs
 
 ## Notes
-- The WhatsApp number is `WHATSAPP` near the top of the script in `index.html`.
-- The text, headline and package details are drafts.
+- The WhatsApp number is `WHATSAPP` at the top of `js/site.js`. It is also in the links and text of each page.
+- `[EMAIL]` in `contact.html` and the social media names in each footer are waiting for the real details.
+- The menu and footer repeat in every page, so change them in all seven.
+- The `v1` branch is the one-page site from 27 December 2026, 5:51 PM.
 
 ## Credits
 - Photos: Pexels, free to use. The people in them are not clients.
+- Designs marked "Sample Concept" are not client projects.
 - Fonts: Gabarito and Figtree, SIL Open Font License.
-- Owner reviews: add real quotes to `REVIEWS` in the script in `index.html`. A review shows only when its text is there.
