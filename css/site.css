@@ -563,9 +563,9 @@ nav .btn svg{margin-left:-4px}
 }
 
 /* guide */
-#guide{position:fixed;left:12px;bottom:10px;z-index:29;transition:transform .8s cubic-bezier(.3,1.2,.4,1)}
+#guide{--w:calc(92px*var(--gs,1));position:fixed;left:12px;bottom:10px;z-index:29;transition:transform .8s cubic-bezier(.3,1.2,.4,1)}
 #guide.hide{transform:translate3d(-190px,0,0)}
-.pal{display:block;width:92px;background:none;border:0;padding:0;position:relative;touch-action:manipulation}.pal svg{display:block;width:100%;overflow:visible}
+.pal{display:block;width:var(--w);cursor:grab;background:none;border:0;padding:0;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;rotate:var(--tilt,0deg);transform-origin:50% 10%;transition:rotate .15s}.pal svg{display:block;width:100%;overflow:visible}
 .pal g,.pal path{transform-box:fill-box}.pal .all,.pal .body{transform-origin:50% 100%}.pal .a1{transform-origin:100% 0}.pal .a2{transform-origin:0 0}.pal .leg{transform-origin:50% 0}.pal .eyes{transform-origin:50% 50%;animation:blink 4.6s infinite}.pal .body{animation:breathe 2.6s ease-in-out infinite}.pal .pup{transition:transform .15s}
 .pal .shut,.pal .m2{display:none}.nap .eyes{display:none}.nap .shut{display:block}.nap::after{content:"z z";position:absolute;right:-8px;top:-4px;font:800 1.1rem var(--fd);animation:zz 2s ease-in-out infinite}
 .laugh .m2,.jump .m2,.dance .m2,.spin .m2,#guide.gtalk .m2{display:block}.laugh .m1,.jump .m1,.dance .m1,.spin .m1,#guide.gtalk .m1{display:none}.laugh .eyes{display:none}.laugh .shut{display:block}
@@ -576,11 +576,30 @@ nav .btn svg{margin-left:-4px}
 .dance .all{animation:dn .27s 4 alternate ease-in-out}.dance .a1{animation:up1 .54s 2}.dance .a2{animation:wv .27s 4 alternate}@keyframes dn{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-7px)}}
 .laugh .body{animation:lf .13s 8 alternate}@keyframes lf{to{transform:translateY(-5px) scale(1.03,.96)}}.shake .all{animation:sh .1s 10 alternate}@keyframes sh{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
 .walk .l1{animation:lg .2s 7 alternate}.walk .l2{animation:lg .2s 7 alternate-reverse}.walk .body{animation:dn .2s 7 alternate}@keyframes lg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
-.say2{position:absolute;left:78px;bottom:78px;width:max-content;max-width:min(250px,62vw);background:#fff;border:3px solid var(--ink);border-radius:20px 20px 20px 4px;padding:10px 15px;font-weight:600;line-height:1.3;transform:scale(0) rotate(-8deg);transform-origin:0 100%;will-change:transform;transition:transform .35s cubic-bezier(.3,1.5,.5,1);visibility:hidden}
+.say2{position:absolute;left:calc(var(--w)*.85);bottom:calc(var(--w)*.85);width:max-content;max-width:min(250px,62vw);background:#fff;border:3px solid var(--ink);border-radius:20px 20px 20px 4px;padding:10px 15px;font-weight:600;line-height:1.3;transform:scale(0) rotate(-8deg);transform-origin:0 100%;will-change:transform;transition:transform .35s cubic-bezier(.3,1.5,.5,1);visibility:hidden}
 .gtalk .say2{transform:none;visibility:visible}.go2{display:none;flex-wrap:wrap;gap:7px;margin-top:10px}.menu .go2{display:flex}.go2 a,.go2 button{min-height:40px;display:inline-flex;align-items:center;padding:0 13px;border-radius:99px;border:0;background:var(--yellow);font-weight:700;font-size:.93rem}.go2 .bye{background:#eee}
 body:has(.fab.full:not(.rest)) #guide{bottom:78px}body:has(#sheet:not([hidden])) #guide,body:has(nav.open) #guide{display:none}
-@media(max-width:767px){.pal{width:72px}.say2{left:62px;bottom:62px;font-size:.95rem}#guide.gup{transform:translate3d(0,calc(-100svh + 178px),0)}#guide.gup .say2{bottom:auto;top:12px;left:78px;border-radius:4px 20px 20px 20px;transform-origin:0 0}#guide.hide.gup{transform:translate3d(-190px,calc(-100svh + 178px),0)}}
+@media(max-width:767px){#guide{--w:calc(72px*var(--gs,1))}.say2{font-size:.95rem}#guide.gup{transform:translate3d(0,calc(-100svh + 178px),0)}#guide.gup .say2{bottom:auto;top:12px;left:calc(var(--w) + 6px);border-radius:4px 20px 20px 20px;transform-origin:0 0}#guide.hide.gup{transform:translate3d(-190px,calc(-100svh + 178px),0)}}
 @media(prefers-reduced-motion:reduce){#guide,#guide *{animation:none!important;transition:none!important}}
+/* guide: anywhere on the screen, any size, more moods */
+#guide.free.free{left:0;top:0;bottom:auto;transform:translate3d(var(--gx),var(--gy),0);transition:none}#guide.free.hide{transform:translate3d(-260px,var(--gy),0);transition:transform .6s}
+#guide.free .say2{top:auto;bottom:calc(var(--w)*.9);left:calc(var(--w)*.7);right:auto;border-radius:20px 20px 20px 4px;transform-origin:0 100%}
+#guide.free.fr .say2{left:auto;right:calc(var(--w)*.7);border-radius:20px 20px 4px 20px;transform-origin:100% 100%}
+#guide.free.fb .say2{bottom:auto;top:calc(var(--w)*.9);border-radius:4px 20px 20px 20px;transform-origin:0 0}#guide.free.fb.fr .say2{border-radius:20px 4px 20px 20px;transform-origin:100% 0}
+.pal .m3,.pal .brow,.pal .tear,.pal .pud{display:none}.pal.carry{cursor:grabbing}.carry .shade{opacity:0}.carry .m2,.flip .m2,.love .m2,.sing .m2,.wow .m2{display:block!important}.carry .m1,.flip .m1,.love .m1,.sing .m1,.wow .m1{display:none!important}
+.carry .l1{animation:lg .28s infinite alternate}.carry .l2{animation:lg .28s infinite alternate-reverse}.carry .a1{transform:rotate(125deg)}.carry .a2{transform:rotate(-125deg)}
+.land .all{animation:ld .6s cubic-bezier(.3,1.3,.5,1)}@keyframes ld{0%{transform:translateY(-16px)}35%{transform:scale(1.2,.7)}65%{transform:scale(.93,1.09)}}
+.dizzy .all{animation:dn .3s 6 alternate ease-in-out}.dizzy .eyes{animation:sp2 .5s 4 linear}@keyframes sp2{to{transform:rotate(360deg)}}
+.flip .all{animation:fl 1s cubic-bezier(.4,0,.3,1);transform-origin:50% 55%}@keyframes fl{0%{transform:none}15%{transform:translateY(6px) scale(1.1,.86)}55%{transform:translateY(-46px) rotate(200deg)}85%{transform:rotate(360deg) scale(1.1,.88)}100%{transform:rotate(360deg)}}
+.love .all,.sing .all{animation:dn .36s 4 alternate ease-in-out}.wow .all{animation:jp .5s 1}.wow .eyes{transform:scale(1.25);animation:none}.wow .a1{animation:up1 .9s 1}.wow .a2{animation:up2 .9s 1}
+.peek .all{animation:pk 1.4s ease-in-out}@keyframes pk{25%{transform:rotate(-13deg) translateX(-7px)}60%{transform:rotate(13deg) translateX(7px)}}
+.fx{position:absolute;inset:0;pointer-events:none}.fx i{position:absolute;top:12%;left:72%;font:800 calc(var(--w)*.27)/1 var(--fd);color:var(--chili);opacity:0;-webkit-text-stroke:1px var(--ink)}.fx i:nth-child(2){left:8%}.fx i:nth-child(3){left:42%;top:-6%}
+.love .fx i,.sing .fx i,.wow .fx i,.dizzy .fx i{animation:fx 1.1s ease-out both}.fx i:nth-child(2){animation-delay:.18s!important}.fx i:nth-child(3){animation-delay:.34s!important}.sing .fx i{color:var(--ink)}.dizzy .fx i{color:var(--yellow)}@keyframes fx{0%{opacity:0;transform:scale(.3)}25%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate3d(8px,-34px,0) scale(1.2) rotate(18deg)}}
+.cry .eyes,.cry .m1,.cry .m2{display:none!important}.cry .shut,.cry .m3,.cry .brow,.cry .tear,.cry .pud{display:block}.cry .shut{transform:scaleY(-1)}.cry .shut path{transform:none}
+.cry .body{animation:sob .32s infinite alternate ease-in-out}@keyframes sob{to{transform:translateY(-3px) scale(1.03,.96)}}.cry .m3{animation:waa .32s infinite alternate}@keyframes waa{to{transform:scale(1.12,1.35)}}
+.cry .a1{animation:wp .5s infinite alternate ease-in-out}.cry .a2{animation:wp2 .5s infinite alternate ease-in-out}@keyframes wp{from{transform:rotate(95deg)}to{transform:rotate(118deg)}}@keyframes wp2{from{transform:rotate(-95deg)}to{transform:rotate(-118deg)}}
+.cry .tear path{animation:tl .9s infinite cubic-bezier(.3,0,.8,.6)}.cry .tear path:nth-child(even){animation-name:tr}.cry .tear path:nth-child(n+3){animation-delay:.45s}@keyframes tl{0%{transform:scale(.4)}30%{transform:translate(-14px,-8px)}100%{transform:translate(-32px,50px) scale(1.15)}}@keyframes tr{0%{transform:scale(.4)}30%{transform:translate(14px,-8px)}100%{transform:translate(32px,50px) scale(1.15)}}
+.cry .pud{animation:pd 14s ease-out both}@keyframes pd{from{transform:scale(0)}to{transform:scale(1.15)}}.cry .pud{transform-origin:50% 50%}
 /* our own block icons */
 .ic3{display:block;width:62px;height:62px;overflow:visible}
 .blk .hdr{display:flex;align-items:center;gap:16px}.blk .hdr .ic3{width:78px;height:78px}
