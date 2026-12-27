@@ -39,6 +39,13 @@ if($('vReel'))$('vReel').innerHTML=CAPS.map(([k],i)=>layer(k,i)).join('')+CAPS.m
 const ORDERS=[['2 chicken biryani','Gulshan'],['6 seekh kebabs','Clifton'],['4 parathas, 2 chai','Nazimabad']];
 if($('vShop'))$('vShop').innerHTML=layer('karahi',0,'Cook making karahi')+ORDERS.map(([p,a],i)=>`<div class="order${i?'':' on'}" style="top:${14+i*26}%"><b>New order: ${p}</b><span>${a}, cash on delivery</span></div>`).join('');
 
+// before and after on the phone, post viewer, logo versions, launch posts
+if($('ph3')){const f=$('ph3'),i=f.querySelector('input');i.oninput=()=>{f.dataset.used=1;f.style.setProperty('--x',i.value+'%')};
+ const d=$('look');document.querySelector('.walls').addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(!b)return;d.firstElementChild.src=b.firstElementChild.src;d.firstElementChild.alt=b.firstElementChild.alt;d.showModal()});d.addEventListener('click',e=>{if(e.target!==d.firstElementChild)d.close()});
+ let on=0,p=0;const L=[...$('big4').querySelectorAll('span')],next=()=>{L.forEach(x=>x.classList.remove('was'));L[on].classList.replace('on','was');on=(on+1)%L.length;L[on].classList.add('on')},R=[...$('rev3').querySelectorAll('img')],turn=()=>{p++;R.forEach((x,k)=>x.dataset.p=(k-p%3+3)%3)};
+ $('big4').onclick=next;$('rev3').onclick=turn;
+ if(document.documentElement.classList.contains('anim')){let see=false;new IntersectionObserver(e=>see=e[e.length-1].isIntersecting).observe($('branding'));setInterval(()=>{if(see&&!document.hidden)next()},3200);setInterval(()=>{if(see&&!document.hidden)turn()},2900);
+  const io=new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting)return;io.disconnect();const t0=performance.now(),go=t=>{const q=Math.min(1,(t-t0)/3200);if(f.dataset.used)return;f.style.setProperty('--x',50+Math.sin(q*Math.PI*2)*38+'%');if(q<1)requestAnimationFrame(go)};requestAnimationFrame(go)},{threshold:.5});io.observe(f)}}
 // package tabs: type of service, then the service
 document.querySelectorAll('[data-cat],[data-svc]').forEach(b=>b.onclick=()=>{const cat=b.dataset.cat!==undefined,box=cat?b.closest('section'):b.closest('.cat'),i=cat?b.dataset.cat:b.dataset.svc;
  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -86,17 +93,17 @@ refresh();addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 // before and after line
 const ba=$('ba'),bar=ba&&ba.querySelector('input');if(ba)bar.oninput=()=>{ba.dataset.used=1;ba.style.setProperty('--x',bar.value+'%')};
 // the button steps aside for the opening buttons and for the last step
-const hide=new Set(),away=new IntersectionObserver(es=>{es.forEach(e=>hide[e.isIntersecting?'add':'delete'](e.target));fab.classList.toggle('rest',hide.size>0)});document.querySelectorAll('#home .btns,#contact,#start').forEach(e=>away.observe(e));
+const hide=new Set(),away=new IntersectionObserver(es=>{es.forEach(e=>hide[e.isIntersecting?'add':'delete'](e.target));fab.classList.toggle('rest',hide.size>0)});document.querySelectorAll('#showcase,#home .btns,#contact,#start').forEach(e=>away.observe(e));
 
 // the address follows the section on screen, without filling the back button
 let spot=0;const secs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;clearTimeout(spot);const id=e.target.id;
- spot=setTimeout(()=>{const u=id==='home'?location.pathname+location.search:'#'+id;try{if((location.hash||'')!==(id==='home'?'':u))history.replaceState(history.state,'',u)}catch(_){}},160)}),{rootMargin:'-45% 0px -54% 0px'});
+ spot=setTimeout(()=>{const u=(id==='home'||id==='showcase')?location.pathname+location.search:'#'+id;try{if((location.hash||'')!==((id==='home'||id==='showcase')?'':u))history.replaceState(history.state,'',u)}catch(_){}},160)}),{rootMargin:'-45% 0px -54% 0px'});
 document.querySelectorAll('section[id]').forEach(e=>secs.observe(e));
 
 /* ================= motion ================= */
 const root=document.documentElement,anim=root.classList.contains('anim');
 // endless strips: content doubled, one transform moves it
-document.querySelectorAll('.row,.strip').forEach(e=>{const h=e.innerHTML;e.innerHTML=h.repeat(innerWidth>1700?6:4);[...e.children].slice(e.children.length/2).forEach(x=>x.setAttribute('aria-hidden','true'))});
+document.querySelectorAll('.row,.strip').forEach(e=>{const h=e.innerHTML;e.innerHTML=h.repeat(e.classList.contains('wall')&&innerWidth<1500?2:innerWidth>1700?6:4);[...e.children].slice(e.children.length/2).forEach(x=>{x.setAttribute('aria-hidden','true');x.tabIndex=-1})});
 if(anim&&$('belt')){const b=$('belt'),h=b.innerHTML,n=b.children.length;b.innerHTML=h.repeat(3);[...b.children].slice(n).forEach(e=>e.setAttribute('aria-hidden','true'))}
 // photos: a tiny blurred preview shows at once, the real photo fades in when it lands
 document.querySelectorAll('img.ph').forEach(i=>{
@@ -106,7 +113,7 @@ document.querySelectorAll('img.ph').forEach(i=>{
 });
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('run',e.isIntersecting)));
- document.querySelectorAll('.strip,.view,.shot,.look,.shotg').forEach(e=>io.observe(e));
+ document.querySelectorAll('.strip,.view,.view2,.shot,.look,.shotg').forEach(e=>io.observe(e));
 }
 if(anim)startMotion();
 root.classList.add('ready');
@@ -122,7 +129,7 @@ function startMotion(){
  all('section .sub').forEach(e=>e.style.setProperty('--gap','22ms'));
  // 2. blocks slide up
  const block=(q,from)=>all(q).forEach((e,k)=>{e.classList.add('r');e.style.setProperty('--i',[...e.parentElement.children].indexOf(e)%6);if(from)e.style.setProperty('--from',typeof from==='function'?from(k):from);once.push(e)});
- block('.eyebrow');block('section .btns');block('.folder');block('.gap>div',k=>k?'translate3d(50px,0,0) rotate(3deg)':'translate3d(-50px,0,0) rotate(-3deg)');block('.tags:not(.hows .tags)');block('.blk','translate3d(0,60px,0)');block('.inds');block('.proj .tx');block('.frame','translate3d(0,70px,0) scale(.94)');block('.hows>li',k=>['translate3d(-60px,40px,0) rotate(-4deg)','translate3d(0,70px,0)','translate3d(60px,40px,0) rotate(4deg)'][k]);block('.cell','translate3d(0,50px,0)');block('.custom');block('.look','translate3d(0,60px,0) scale(.95)');block('.incl');block('.live');block('.svc','translate3d(0,70px,0) scale(.94)');block('.ba','scale(.9)');block('.steps li');block('.chat','translate3d(0,60px,0) rotate(2deg)');
+ block('.eyebrow');block('section .btns');block('.folder');block('.gap>div',k=>k?'translate3d(50px,0,0) rotate(3deg)':'translate3d(-50px,0,0) rotate(-3deg)');block('.ph3','translate3d(-60px,40px,0) rotate(-4deg)');block('.desk','translate3d(60px,40px,0) rotate(3deg)');block('.bento>*','scale(.86)');block('.tags:not(.hows .tags)');block('.blk','translate3d(0,60px,0)');block('.inds');block('.proj .tx');block('.frame','translate3d(0,70px,0) scale(.94)');block('.hows>li',k=>['translate3d(-60px,40px,0) rotate(-4deg)','translate3d(0,70px,0)','translate3d(60px,40px,0) rotate(4deg)'][k]);block('.cell','translate3d(0,50px,0)');block('.custom');block('.look','translate3d(0,60px,0) scale(.95)');block('.incl');block('.live');block('.svc','translate3d(0,70px,0) scale(.94)');block('.ba','scale(.9)');block('.steps li');block('.chat','translate3d(0,60px,0) rotate(2deg)');
  block('.work',k=>k%2?'translate3d(60px,40px,0) rotate(3deg)':'translate3d(-60px,40px,0) rotate(-3deg)');block('.mini','translate3d(0,30px,0) scale(.95)');block('.person',k=>k?'translate3d(80px,0,0)':'translate3d(-80px,0,0)');block('.faq');block('.slip','scale(.7)');
  block('.plan',k=>['translate3d(0,90px,0) rotate(-7deg)','translate3d(0,120px,0) scale(.88)','translate3d(0,90px,0) rotate(7deg)'][k%3]);
  all('.icons').forEach(b=>{b.classList.add('drop');once.push(b);[...b.children].forEach((c,i)=>{c.style.setProperty('--i',i);c.style.setProperty('--dx',((i*53)%90-45)+'px');c.style.setProperty('--dr',((i*97)%240-120)+'deg')})});
@@ -159,7 +166,7 @@ function startMotion(){
  const journey=(host,cards,small,ratio,midY,home,spread,targets,to)=>{
   const wide=innerWidth>=820,H=pos(host),top=H.y-H.h/2,vw=root.clientWidth,t0=pos(targets[0]),W=t0.w,F=small/W;
   const cy=top+midY,ty=targets.reduce((a,t)=>a+pos(t).y,0)/targets.length,tx=targets.reduce((a,t)=>a+pos(t).x,0)/targets.length;
-  const s0=Math.max(0,cy-innerHeight*(host.id==='fan'?.75:.42)),s1=Math.max(s0+260,ty-innerHeight*.6);
+  const s0=Math.max(0,cy-innerHeight*(host.id==='fan'?.34:.42)),s1=Math.max(s0+260,ty-innerHeight*.6);
   const side=wide?(host.id==='fan'?tx:vw-70):(host.id==='fan'?vw-22:vw+8);
   cards.forEach((d,i)=>{const h=W/ratio;d.style.width=W+'px';d.style.left=(H.w/2-W/2)+'px';d.style.top=(midY-h/2)+'px';
    const [hx,hy,hr]=home[i],x0=hx*spread,g=to(i),T=g===undefined?null:pos(targets[g]);
@@ -200,7 +207,7 @@ function startMotion(){
     else if(!far)t.animate([{transform:rel},{transform:'none'}],{duration:thrown?520:850,easing:'cubic-bezier(.5,0,.15,1)'});
     else t.animate([{transform:rel,opacity:1},{transform:rel+' scale(.6)',opacity:0,offset:.4},{transform:'scale(.6)',opacity:0,offset:.55},{transform:'none',opacity:1}],{duration:850,easing:'ease-in-out'})});
    // the message always belongs to the card in front
-   const k=D.cards[3].firstChild.dataset.k;all('.ask span').forEach(e=>e.animate([{opacity:1},{opacity:0,transform:'scale(.8)'}],{duration:220,fill:'forwards'}).onfinish=()=>{e.textContent=ASK[k];e.animate([{opacity:0,transform:'translate3d(0,10px,0) scale(.8)'},{opacity:1,transform:'none'}],{duration:420,delay:260,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'both'})})};
+   const k=D.cards[3].firstChild.dataset.k;all('.ask span').forEach(e=>{e.textContent=ASK[k];e.animate([{opacity:.2,transform:'translate3d(0,8px,0) scale(.85)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.3,1.5,.5,1)'})})};
   // pick a card up, follow the finger, then throw it or let it fall back
   const grab=(box,q,thrown)=>{let t=null,x0,y0,dx,dy,drag,inv,lx,lt,v,host;
    const put=()=>{const k=inv.transformPoint(new DOMPoint(dx,dy,0,0));return`translate3d(${k.x.toFixed(1)}px,${k.y.toFixed(1)}px,0) rotate(${(dx*.05).toFixed(1)}deg)`};
