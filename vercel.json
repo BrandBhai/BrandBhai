@@ -19,5 +19,17 @@
    ]
   }
  ],
- "cleanUrls": true
+ "cleanUrls": true,
+ "redirects": [
+  {
+   "source": "/services",
+   "destination": "/marketing",
+   "permanent": true
+  },
+  {
+   "source": "/work",
+   "destination": "/#our-work",
+   "permanent": true
+  }
+ ]
 }

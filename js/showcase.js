@@ -40,7 +40,7 @@ const S=[
  art:`<div class="mq"><b>IRONYARD IRONYARD IRONYARD IRONYARD </b></div><div class="bars">${[46,72,58,90,66,100].map((h,i)=>`<i style="height:${h}%;--d:${i*.12}s"></i>`).join('')}</div>`,
  g:'Get people from thinking about it to their first class.',w:'A high-energy website with a class timetable and a join form.',f:['Class timetable','Trainer pages','Trial class form','Membership plans']}];
 const N=S.length,ALL=N*4,HALF=ALL/2;
-const mock=(i,cls='')=>{const p=S[i],tall=/tall/.test(cls);return `<div class="mk mk${i+1} ${cls}" style="--b:${p.bg};--i:${p.ink};--a:${p.ac};--o:${p.on}"><div class="mbar"><i></i><i></i><i></i><span>${p.n.toLowerCase().replace(' ','')}.example</span></div><div class="mnav"><b>${p.n}</b>${p.nav.map(x=>`<span>${x}</span>`).join('')}<em></em></div><div class="mhero"><div class="mt"><strong>${p.h}</strong><p>${p.l}</p><u>${p.b}</u></div><div class="mart">${p.art}</div></div><div class="mcards">${p.cards.map((c,k)=>`<div style="--k:${k}"><i></i><b>${c}</b></div>`).join('')}</div>${tall?`<div class="msec"><strong>${p.l}</strong></div><div class="mlist">${p.f.map(x=>`<p>${x}<i></i></p>`).join('')}</div><div class="mart two">${p.art}</div><div class="mend"><strong>${p.b}</strong><span>${p.n}</span></div>`:''}<small>Sample concept</small></div>`};
+const mock=(i,cls='')=>{const p=S[i],tall=/tall/.test(cls);return `<div class="mk mk${i+1} ${cls}" style="--b:${p.bg};--i:${p.ink};--a:${p.ac};--o:${p.on}"><div class="mbar"><i></i><i></i><i></i><span>${p.n.toLowerCase().replace(' ','')}.example</span></div><div class="mnav"><b>${p.n}</b>${p.nav.map(x=>`<span>${x}</span>`).join('')}<em></em></div><div class="mhero"><div class="mt"><strong>${p.h}</strong><p>${p.l}</p><u>${p.b}</u></div><div class="mart">${p.art}</div></div><div class="mcards">${p.cards.map((c,k)=>`<div style="--k:${k}"><i></i><b>${c}</b></div>`).join('')}</div>${tall?`<div class="msec"><strong>${p.l}</strong></div><div class="mlist">${p.f.map(x=>`<p>${x}<i></i></p>`).join('')}</div><div class="mart two">${p.art}</div><div class="mend"><strong>${p.b}</strong><span>${p.n}</span></div>`:''}</div>`};
 /* ---- build the shelf ---- */
 const it=[],sites=S.map((_,i)=>{const d=document.createElement('div');d.className='fit';d.innerHTML=mock(i);return d});
 for(let v=0;v<ALL;v++){const p=S[v%N],e=document.createElement('div');e.className='it';e.dataset.v=v;e.innerHTML=`<div class="edge" style="background:${p.bg};color:${p.ink}"><i style="background:${p.ac}"></i><span>${p.n}</span><s></s></div><div class="scr" style="background:${p.bg}"><s></s></div>`;stage.append(e);
@@ -49,7 +49,9 @@ const cap=$('#capt'),rail=$('#rail'),dot=$('#raildot');
 rail.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{touch();const c=mod(Math.round(T),N);let d=mod(i-c,N);if(d>N/2)d-=N;T=Math.round(T)+d});
 const mod=(a,n)=>((a%n)+n)%n,rel=(v,s)=>mod(v-s+HALF,ALL)-HALF,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=t=>t*t*(3-2*t);
 let H,d,ws,gap,U,XS,phone,vw,P=1400;
-const size=()=>{const w=stage.clientWidth,h=Math.max(innerHeight,640);phone=w<=767;vw=stage.closest('section').clientWidth;/* room above for the line that says who we are */H=phone?Math.min(w*.6,h*(h<720?.28:.31)):Math.min(h*.37,w*.28);
+const size=()=>{const w=stage.clientWidth,h=Math.max(innerHeight,640);phone=w<=767;vw=stage.closest('section').clientWidth;const box=stage.closest('section'),q=e=>box.querySelector(e),top=q('.intro').offsetTop+q('.intro').offsetHeight,room=q('.under').offsetTop-top;
+ /* the website stands in the free space between the headline and its name, so the name is never in the shadow */
+ H=Math.max(120,Math.min(room-(phone?46:58),phone?w*.62:w*.28,h*.42));box.style.setProperty('--c',(top+(room-(phone?26:34))/2)+'px');box.style.setProperty('--fh',(H*.52+4)+'px');
  if(phone){d=H*.56;ws=H*.12;gap=H*.04;U=H*1.05}else{d=H*1.5;ws=H*.16;gap=H*.04;U=H*1.6}
  XS=[0];for(let u=0;u<3*U;u+=2)XS.push(XS[XS.length-1]+2/(1+Math.pow(u/U,1.6)));
  stage.style.setProperty('--H',H+'px');stage.style.setProperty('--d',d+'px');stage.style.setProperty('--ws',ws+'px');stage.style.setProperty('--fit',phone?d/360:d/960);
@@ -58,9 +60,6 @@ const scl=u=>1/(1+Math.pow(Math.abs(u)/U,1.6)),xsc=u=>{const q=Math.min(Math.abs
 const B=r=>Math.abs(r)<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)*.5,F=r=>r*(ws+gap)+(d-ws+1.4*gap)*B(r);
 let s=N,T=N,act=-1,seen=true,raf=0,last=0,used=false,dirty=true,hov=-1,tx=0,ty=0,gx=0,gy=0,open=false,drag=null,moved=false;
 const touch=()=>{used=true;kick()};
-/* ---- the headline: the last words and their colour change by themselves, or on a tap ---- */
-const line=$('#line');if(line){const W=[...line.querySelectorAll('.wd b')];let w=0,at=0;const turn=()=>{at=performance.now();W[w].classList.remove('on');w=(w+1)%W.length;W[w].classList.add('on');line.parentElement.dataset.c=w};
- line.onclick=turn;if(!calm)setInterval(()=>{if(stage.isConnected&&seen&&!open&&!document.hidden&&performance.now()-at>2400)turn()},2800)}
 /* ---- one loop for everything ---- */
 const frame=t=>{raf=0;if(!stage.isConnected)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;
  if(calm)s=T;else s+=(T-s)*(1-Math.exp(-(drag&&moved?18:5.2)*dt));if(Math.abs(T-s)<.0004)s=T;
@@ -78,7 +77,7 @@ const frame=t=>{raf=0;if(!stage.isConnected)return;const dt=Math.min(.05,(t-last
 const kick=()=>{if(!raf&&seen){last=performance.now();raf=requestAnimationFrame(frame)}};
 const change=a=>{const dir=act<0?0:(mod(a-act,N)<=N/2?1:-1);act=a;const p=S[a];
  sites.forEach((x,i)=>x.firstChild.classList.toggle('play',i===a&&!calm));
- const old=cap.querySelector('.in');const nw=document.createElement('div');nw.className='in';nw.innerHTML=`<h2>${p.n}</h2><p class="cat"><i></i>Website for a ${p.c==='Real estate'?'property dealer':p.c.toLowerCase()}<em>Sample concept</em></p><p>${p.d}</p>`;cap.append(nw);
+ const old=cap.querySelector('.in');const nw=document.createElement('div');nw.className='in';nw.innerHTML=`<h2>${p.n}</h2><p class="cat"><i></i>Website for a ${p.c==='Real estate'?'property dealer':p.c.toLowerCase()}</p><p>${p.d}</p>`;cap.append(nw);
  if(old){old.classList.replace('in','out');if(dir&&!calm){const o={duration:650,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'};old.animate([{transform:'none'},{transform:`translate3d(${-dir*105}%,0,0)`}],o).onfinish=()=>old.remove();nw.animate([{transform:`translate3d(${dir*105}%,0,0)`},{transform:'none'}],o)}else old.remove()}
  const bs=rail.querySelectorAll('button');bs.forEach((b,i)=>b.setAttribute('aria-current',i===a));const b=bs[a];dot.style.transform=`translate3d(${b.offsetLeft+b.offsetWidth/2-6}px,0,0)`};
 const go=n=>{T=Math.round(T)+n;touch()};
@@ -104,8 +103,8 @@ const sheet=$('#sheet');let from='',back=null;
 let closing=false;addEventListener('popstate',()=>{if(open&&stage.isConnected)hide(true)});
 const show=()=>{if(open)return;const p=S[act],c=it.findIndex((q,v)=>Math.abs(rel(v,s))<.5),r=it[c].sc.getBoundingClientRect();open=true;back=document.activeElement;try{history.pushState({bbs:1},'')}catch(_){}
  from=`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 14px)`;
- const msg=encodeURIComponent(`Hello BrandBhai! I want a website like the ${p.n} sample (${p.c}).`);
- sheet.innerHTML=`<button class="x" type="button" aria-label="Close">Close</button><div class="cs"><div class="ct"><p class="cat"><i></i>${p.c}<em>Sample concept</em></p><h2 id="csn">${p.n}</h2><h3>The goal</h3><p>${p.g}</p><h3>What we would build</h3><p>${p.w}</p><h3>Features</h3><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="vb" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Get a website like this</a></div><div class="cv"><div class="ink"><div class="win"><div class="roll">${mock(act,'tall play')}</div></div></div><div class="pw"><div class="roll">${mock(act,'ph tall play')}</div></div></div></div>`;
+ const msg=encodeURIComponent(`Hello BrandBhai! I want a website like the ${p.n} design (${p.c}).`);
+ sheet.innerHTML=`<button class="x" type="button" aria-label="Close">Close</button><div class="cs"><div class="ct"><p class="cat"><i></i>Design idea by BrandBhai</p><h2 id="csn">${p.n}</h2><h3>The goal</h3><p>${p.g}</p><h3>What we would build</h3><p>${p.w}</p><h3>Features</h3><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="vb" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Get a website like this</a></div><div class="cv"><div class="ink"><div class="win"><div class="roll">${mock(act,'tall play')}</div></div></div><div class="pw"><div class="roll">${mock(act,'ph tall play')}</div></div></div></div>`;
  sheet.hidden=false;document.documentElement.style.overflow='hidden';const w=sheet.querySelector('.win'),pw=sheet.querySelector('.pw');w.style.setProperty('--fit',w.clientWidth/960);pw.style.setProperty('--fit',pw.clientWidth/360);
  [w,pw].forEach((b,i)=>{const m=b.querySelector('.mk'),f=b.clientWidth/(i?360:960),dist=m.offsetHeight*f-b.clientHeight;if(!calm&&dist>10)b.querySelector('.roll').animate([{transform:'none',offset:0},{transform:'none',offset:.12},{transform:`translate3d(0,${-dist}px,0)`,offset:.9},{transform:`translate3d(0,${-dist}px,0)`,offset:1}],{duration:14000+i*2500,iterations:1/0,direction:'alternate',easing:'cubic-bezier(.45,0,.55,1)'})});
  sheet.querySelector('.x').onclick=hide;sheet.querySelector('.x').focus({preventScroll:true});cur&&cur.classList.remove('on');
@@ -118,6 +117,6 @@ const ink=e=>{const g=document.getElementById('inkg'),box=e.getBoundingClientRec
 const hide=fromBack=>{if(!open||closing)return;closing=true;if(fromBack!==true)try{if(history.state&&history.state.bbs)history.back()}catch(_){}const end=()=>{sheet.hidden=true;sheet.innerHTML='';document.documentElement.style.overflow='';open=closing=false;back&&back.focus&&back.focus({preventScroll:true});kick()};if(calm)return end();sheet.scrollTop=0;sheet.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:from}],{duration:850,easing:'cubic-bezier(.76,0,.18,1)',fill:'forwards'}).onfinish=function(){end();this.cancel()}};
 size();let rz;addEventListener('resize',()=>{if(!stage.isConnected)return;clearTimeout(rz);rz=setTimeout(()=>{if(stage.clientWidth!==vw||!phone){size();act>=0&&change2();kick()}},120)});
 const change2=()=>{const b=rail.querySelectorAll('button')[act];dot.style.transform=`translate3d(${b.offsetLeft+b.offsetWidth/2-6}px,0,0)`};
-frame(performance.now());window.bbShelf={go,show};
+frame(performance.now());if(document.fonts)document.fonts.ready.then(()=>{if(stage.isConnected){size();kick()}});window.bbShelf={go,show,open:i=>{touch();let d=mod(i-mod(Math.round(s),N),N);if(d>N/2)d-=N;T=s=Math.round(s)+d;frame(performance.now());show()},names:S.map(p=>[p.n,p.c,p.bg,p.ink,p.ac])};
 }
 }

@@ -2,7 +2,7 @@
 
 Mobile-first website for BrandBhai, Karachi. Plain HTML, CSS and JavaScript, with no build step.
 
-- `index.html`, `services.html`, `packages.html`, `work.html`, `contact.html`, `privacy.html`, `terms.html`: the pages
+- `index.html`, `websites.html`, `marketing.html`, `seo.html`, `packages.html`, `contact.html`, `privacy.html`, `terms.html`: the pages
 - `css/site.css`, `js/site.js`, `fonts/`: shared by every page
 - `img/`: photos in two sizes, the logo and the sample designs
 
